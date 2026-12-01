@@ -257,6 +257,10 @@ def takes_optional_label_int_kwargs(name: str, *, label: str = "", **kwargs: int
     ...
 
 
+def takes_open(**kwargs: Unpack[TDOpenImplicit]) -> None:
+    ...
+
+
 def takes_closed(**kwargs: Unpack[TDClosed]) -> None:
     ...
 
@@ -289,6 +293,8 @@ def open_implicit(value: TDOpenImplicit, **kwargs: Unpack[TDOpenImplicit]) -> No
     takes_extra_items_object(**kwargs)
     takes_extra_items_int(**value)  # E: extra items type is not compatible
     takes_extra_items_int(**kwargs)  # E: extra items type is not compatible
+    takes_open(**value)
+    takes_open(**kwargs)
 
 
 def open_explicit(value:TDOpenExplicit, **kwargs: Unpack[TDOpenExplicit]) -> None:
@@ -306,6 +312,15 @@ def open_explicit(value:TDOpenExplicit, **kwargs: Unpack[TDOpenExplicit]) -> Non
     takes_extra_items_object(**kwargs)
     takes_extra_items_int(**value)  # E: extra items type is not compatible
     takes_extra_items_int(**kwargs)  # E: extra items type is not compatible
+    takes_open(**value)
+    takes_open(**kwargs)
+
+
+def explicit_extra_keyword() -> None:
+    # > If the ``TypedDict`` is :term:`open`, type checkers may emit an error if the argument
+    # > is provided explicitly, but should not emit an error if the argument is supplied via unpacking
+    takes_open(name="", year=2007)  # E?: unrecognized keyword argument
+    takes_closed(name="", year=2007)  # E: unrecognized keyword argument
 
 
 def kwargs_closed(value: TDClosed, **kwargs: Unpack[TDClosed]) -> None:

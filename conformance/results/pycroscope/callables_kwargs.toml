@@ -5,14 +5,14 @@ Does not reject unpacking an open TypedDict in a call to a callable whose `**kwa
 """
 conformance_automated = "Fail"
 errors_diff = """
-Line 278: Expected 1 errors
-Line 281: Expected 1 errors
-Line 284: Expected 1 errors
+Line 282: Expected 1 errors
 Line 285: Expected 1 errors
-Line 295: Expected 1 errors
-Line 298: Expected 1 errors
+Line 288: Expected 1 errors
+Line 289: Expected 1 errors
 Line 301: Expected 1 errors
-Line 302: Expected 1 errors
+Line 304: Expected 1 errors
+Line 307: Expected 1 errors
+Line 308: Expected 1 errors
 """
 output = """
 ./callables_kwargs.py:55:4: In call to callables_kwargs.func1: Missing required argument 'v1' [incompatible_call]
@@ -31,20 +31,22 @@ output = """
 ./callables_kwargs.py:150:0: Incompatible assignment: expected callables_kwargs.TDProtocol6, got function 'callables_kwargs.func7' [incompatible_assignment]
 ./callables_kwargs.py:170:4: Value of method incompatible with base class callables_kwargs.BaseUnpacked [incompatible_override]
 ./callables_kwargs.py:205:0: Incompatible assignment: expected callables_kwargs.TDProtocol9, got function 'callables_kwargs.func9' [incompatible_assignment]
-./callables_kwargs.py:280:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:283:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:290:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:291:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:297:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:300:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:307:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:308:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
-./callables_kwargs.py:323:4: In call to callables_kwargs.takes_name: **kwargs provided but not used [incompatible_call]
-./callables_kwargs.py:324:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str: int}}> [incompatible_argument]
-./callables_kwargs.py:326:4: In call to callables_kwargs.takes_name: **kwargs provided but not used [incompatible_call]
-./callables_kwargs.py:327:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str: int}}> [incompatible_argument]
-./callables_kwargs.py:329:4: In call to callables_kwargs.takes_closed: **kwargs provided but not used [incompatible_call]
-./callables_kwargs.py:330:4: In call to callables_kwargs.takes_closed: **kwargs provided but not used [incompatible_call]
-./callables_kwargs.py:331:4: Incompatible argument type for label: expected str but got int [incompatible_argument]
-./callables_kwargs.py:332:4: Incompatible argument type for label: expected str but got int [incompatible_argument]
+./callables_kwargs.py:284:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:287:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:294:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:295:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:303:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:306:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:313:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:314:4: Incompatible argument type for kwargs: expected dict[str, int] but got <dict containing {**{str?: object}}> [incompatible_argument]
+./callables_kwargs.py:322:4: In call to callables_kwargs.takes_open: Got an unexpected keyword argument 'year' [incompatible_call]
+./callables_kwargs.py:323:4: In call to callables_kwargs.takes_closed: Got an unexpected keyword argument 'year' [incompatible_call]
+./callables_kwargs.py:338:4: In call to callables_kwargs.takes_name: **kwargs provided but not used [incompatible_call]
+./callables_kwargs.py:339:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str: int}}> [incompatible_argument]
+./callables_kwargs.py:341:4: In call to callables_kwargs.takes_name: **kwargs provided but not used [incompatible_call]
+./callables_kwargs.py:342:4: Incompatible argument type for kwargs: expected dict[str, str] but got <dict containing {**{str: int}}> [incompatible_argument]
+./callables_kwargs.py:344:4: In call to callables_kwargs.takes_closed: **kwargs provided but not used [incompatible_call]
+./callables_kwargs.py:345:4: In call to callables_kwargs.takes_closed: **kwargs provided but not used [incompatible_call]
+./callables_kwargs.py:346:4: Incompatible argument type for label: expected str but got int [incompatible_argument]
+./callables_kwargs.py:347:4: Incompatible argument type for label: expected str but got int [incompatible_argument]
 """
