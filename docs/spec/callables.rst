@@ -249,7 +249,7 @@ with ``Unpack`` can be desugared into regular keyword arguments using the follow
 
 1. All :term:`required` fields are turned into required keyword-only parameters of the same type.
 2. All :term:`non-required` fields are turned into optional keyword-only parameters of the same type.
-3. An explicit, non-``Never`` :term:`extra items` is turned into ``**kwargs`` of the same type.
+3. An explicit :term:`extra items` is turned into ``**kwargs`` of the same type.
 4. If the ``TypedDict`` is :term:`open` and does not specify :term:`extra items`, add ``**kwargs: object``.
 
 For example::
@@ -280,9 +280,8 @@ After desugaring, the normal callable assignability rules should be applied.
 Unpacking a TypedDict as keyword argument types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A ``TypedDict`` that is not :term:`closed` may hold items beyond those it declares,
-for example when a subclass instance is assigned to a variable of the base class
-type. Unpacking it in a call passes those items as extra keyword arguments::
+An :term:`open` ``TypedDict`` can contain undeclared keys. Unpacking it in a call passes
+those items as extra keyword arguments::
 
     class Animal(TypedDict):
         name: str
