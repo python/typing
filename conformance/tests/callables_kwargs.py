@@ -167,7 +167,7 @@ class BaseUnpacked:
 
 
 class SubNoKwargs(BaseUnpacked):
-    def method(self, *, name: str, age: int, extra: bool = False) -> None:  # E: source does not have kwargs
+    def method(self, *, name: str, age: int) -> None:  # E: base accepts **kwargs, override does not
         ...
 
 

@@ -44,7 +44,7 @@ callables_kwargs.py:170: error: Signature of "method" incompatible with supertyp
 callables_kwargs.py:170: note:      Superclass:
 callables_kwargs.py:170: note:          def method(self, **kwargs: Unpack[TDPerson]) -> None
 callables_kwargs.py:170: note:      Subclass:
-callables_kwargs.py:170: note:          def method(self, *, name: str, age: int, extra: bool = ...) -> None
+callables_kwargs.py:170: note:          def method(self, *, name: str, age: int) -> None
 callables_kwargs.py:205: error: Incompatible types in assignment (expression has type "def func9(**kwargs: Unpack[TDChild]) -> None", variable has type "TDProtocol9")  [assignment]
 callables_kwargs.py:280: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenImplicit"; expected "str"  [arg-type]
 callables_kwargs.py:283: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenImplicit"; expected "str"  [arg-type]

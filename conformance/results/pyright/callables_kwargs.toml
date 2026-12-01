@@ -39,9 +39,7 @@ callables_kwargs.py:150:19 - error: Type "(*, v1: int, v3: str, v2: str = "") ->
   Type "(*, v1: int, v3: str, v2: str = "") -> None" is not assignable to type "(**kwargs: **TD2) -> None"
     Parameter "**kwargs" has no corresponding parameter (reportAssignmentType)
 callables_kwargs.py:170:9 - error: Method "method" overrides class "BaseUnpacked" in an incompatible manner
-  Keyword parameter "extra" type mismatch: base parameter is type "*TDPerson", override parameter is type "bool"
-  Parameter "**kwargs" has no corresponding parameter
-    "*TDPerson" is not assignable to "bool" (reportIncompatibleMethodOverride)
+  Parameter "**kwargs" has no corresponding parameter (reportIncompatibleMethodOverride)
 callables_kwargs.py:205:20 - error: Type "(**kwargs: **TDChild) -> None" is not assignable to declared type "TDProtocol9"
   Type "(**kwargs: **TDChild) -> None" is not assignable to type "(**kwargs: **TDBase) -> None"
     Parameter 1: type "*TDBase" is incompatible with type "int"
