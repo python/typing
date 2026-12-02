@@ -4,8 +4,8 @@ Allows callable without kwargs to be assigned to callable with unpacked kwargs.
 Does not support the `extra_items` TypedDict class argument.
 Does not reject unpacking an open TypedDict in a call to a callable that has no `**kwargs`.
 Does not reject unpacking an open TypedDict in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
-Does not check the type of an unpacked TypedDict's extra items against the target callable's `**kwargs` annotation.
-Does not check the type of an unpacked TypedDict's extra items against the target callable's named keyword parameters.
+Does not check the type of an unpacked TypedDict's extra items against the callee's `**kwargs` annotation.
+Does not check the type of an unpacked TypedDict's extra items against the callee's named keyword parameters.
 Does not reject unpacking a TypedDict that sets `extra_items` in a call to a callable that has no `**kwargs`.
 Does not reject unpacking a TypedDict that sets `extra_items` in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
 When `Base` is open and `Child` adds a non-required `int` key, incorrectly allows a callable taking `**kwargs: Unpack[Child]` to stand in for one taking `**kwargs: Unpack[Base]` and rejects the reverse assignment.

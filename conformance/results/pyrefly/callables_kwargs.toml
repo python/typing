@@ -2,7 +2,7 @@ conformant = "Partial"
 notes = """
 Does not reject unpacking an open TypedDict in a call to a callable that has no `**kwargs`.
 Does not reject unpacking an open TypedDict in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
-Does not treat an open TypedDict as having extra items of type `object` when checking against the target callable's `**kwargs` annotation.
+Does not treat an open TypedDict as having extra items of type `object` when checking against the callee's `**kwargs` annotation.
 Incorrectly allows a callable taking `**kwargs: Unpack[Child]` to stand in for one taking `**kwargs: Unpack[Base]` when `Base` is open and `Child` adds a non-required `int` key.
 Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's `**kwargs: Unpack[...]` TypedDict.
 """
