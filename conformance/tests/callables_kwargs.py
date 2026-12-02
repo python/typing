@@ -114,7 +114,7 @@ class TDProtocol8(Protocol):
         ...
 
 
-# Specification: https://typing.readthedocs.io/en/latest/spec/callables.html#unpack-kwargs-assignability
+# Specification: https://typing.readthedocs.io/en/latest/spec/callables.html#desugar-unpack-signature
 
 v1: TDProtocol1 = func1  # OK
 v2: TDProtocol2 = func1  # OK

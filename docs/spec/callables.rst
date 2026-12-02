@@ -142,25 +142,43 @@ function body as a ``TypedDict``::
     def foo(**kwargs: Unpack[Movie]) -> None:
         assert_type(kwargs, Movie)  # OK!
 
+.. _desugar-unpack-signature:
 
-Function calls with standard dictionaries
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Desugaring ``Unpack`` in function signatures
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Passing a dictionary of type ``dict[str, object]`` as a ``**kwargs`` argument
-to a function that has ``**kwargs`` annotated with ``Unpack`` must generate a
-type checker error. On the other hand, the behavior for functions using
-standard, untyped dictionaries can depend on the type checker. For example::
+For checks on a function signature, ``**kwargs`` that are annotated with ``Unpack`` can be desugared
+into regular keyword parameters using the following rules.
 
-    def func(**kwargs: Unpack[Movie]) -> None: ...
+1. All :term:`required` items are turned into required keyword-only parameters of the same type.
+2. All :term:`non-required` items are turned into optional keyword-only parameters of the same type.
+3. An explicit :term:`extra items` is turned into ``**kwargs`` of the same type.
+4. If the ``TypedDict`` is :term:`open`, add ``**kwargs: object``.
 
-    movie: dict[str, object] = {"name": "Life of Brian", "year": 1979}
-    func(**movie)  # WRONG! Movie is of type dict[str, object]
+For example::
 
-    typed_movie: Movie = {"name": "The Meaning of Life", "year": 1983}
-    func(**typed_movie)  # OK!
+    class MovieOpen(TypedDict):
+        name: str
+        year: NotRequired[int]
 
-    another_movie = {"name": "Life of Brian", "year": 1979}
-    func(**another_movie)  # Depends on the type checker.
+    class MovieClosed(TypedDict, closed=True):
+        name: str
+        year: NotRequired[int]
+
+    class MovieExtra(TypedDict, extra_items=int):
+        name: str
+        year: NotRequired[int]
+
+    def takes_open(**kwargs: Unpack[MovieOpen]) -> None: ...
+    def takes_extra(**kwargs: Unpack[MovieExtra]) -> None: ...
+    def takes_closed(**kwargs: Unpack[MovieClosed]) -> None: ...
+
+    # These desugar to:
+    def takes_open(*, name: str, year: int = ..., **kwargs: object) -> None: ...
+    def takes_extra(*, name: str, year: int = ..., **kwargs: int) -> None: ...
+    def takes_closed(*, name: str, year: int = ...) -> None: ...
+
+After desugaring, the normal callable rules should be applied.
 
 Keyword collisions
 ^^^^^^^^^^^^^^^^^^
@@ -179,15 +197,6 @@ generated. For example::
                                                             # positional-only parameter,
                                                             # so **kwargs can contain
                                                             # a "name" keyword.
-
-Required and non-required items
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Items in a TypedDict may be either :term:`required` or :term:`non-required`.
-When using a ``TypedDict`` to type ``**kwargs`` all of the required and
-non-required keys should correspond to required and non-required function
-keyword parameters. Therefore, if a required key is not provided by the
-caller, then an error must be reported by type checkers.
 
 Read-only items
 ^^^^^^^^^^^^^^^
@@ -219,7 +228,7 @@ If the ``TypedDict`` used for annotating ``**kwargs`` is defined to allow
 :term:`extra items`, arbitrary additional keyword arguments of the right
 type may be passed to the function. If the ``TypedDict`` is :term:`closed`, type checkers
 should emit an error if an unrecognized argument is provided. If the ``TypedDict`` is :term:`open`,
-type checkers may emit an error if the argument is provided explicitly, but should not emit an 
+type checkers may emit an error if the argument is provided explicitly, but should not emit an
 error if the argument is supplied via unpacking::
 
     class MovieOpen(TypedDict):
@@ -239,78 +248,39 @@ error if the argument is supplied via unpacking::
     takes_extra(name="No Country for Old Men", year=2007) # OK
     takes_closed(name="No Country for Old Men", year=2007) # Unrecognized item, error
 
-.. _unpack-kwargs-assignability:
+Unpacking a ``TypedDict`` as keyword argument types
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Assignability for ``Unpack`` keyword arguments
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+A ``TypedDict`` that is unpacked in a function call may be converted into normal keyword arguments using the following rules:
 
-For purposes of assignability and override checks, ``**kwargs`` that are annotated
-with ``Unpack`` can be desugared into regular keyword arguments using the following rules.
+1. All :term:`required` items are turned into keyword arguments of the same name & type.
+2. All :term:`non-required` items are turned into keyword arguments of the same name & type, which may be absent.
+3. An explicit :term:`extra items` is turned into an arbitrary number of keyword arguments of the same type.
+4. An :term:`open` ``TypedDict`` provides an arbitrary number of keyword arguments of type ``object``.
 
-1. All :term:`required` fields are turned into required keyword-only parameters of the same type.
-2. All :term:`non-required` fields are turned into optional keyword-only parameters of the same type.
-3. An explicit :term:`extra items` is turned into ``**kwargs`` of the same type.
-4. If the ``TypedDict`` is :term:`open` and does not specify :term:`extra items`, add ``**kwargs: object``.
+If extra arguments are provided through :term:`extra items` or an :term:`open` ``TypedDict``, the callee must declare ``**kwargs``.
 
-For example::
+Type checkers should ensure the extra arguments are compatible with the type of the callee's ``**kwargs``, as well as any keyword parameters
+that might not be supplied by previous arguments or other items of the ``TypedDict``.
 
-    class MovieOpen(TypedDict):
-        name: str
-        year: NotRequired[int]
+Function calls with standard dictionaries
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-    class MovieClosed(TypedDict, closed=True):
-        name: str
-        year: NotRequired[int]
+Passing a dictionary of type ``dict[str, object]`` as a ``**kwargs`` argument
+to a function that has ``**kwargs`` annotated with ``Unpack`` must generate a
+type checker error. On the other hand, the behavior for functions using
+standard, untyped dictionaries can depend on the type checker. For example::
 
-    class MovieExtra(TypedDict, extra_items=int):
-        name: str
-        year: NotRequired[int]
+    def func(**kwargs: Unpack[Movie]) -> None: ...
 
-    def takes_open(**kwargs: Unpack[MovieOpen]) -> None: ...
-    def takes_extra(**kwargs: Unpack[MovieExtra]) -> None: ...
-    def takes_closed(**kwargs: Unpack[MovieClosed]) -> None: ...
+    movie: dict[str, object] = {"name": "Life of Brian", "year": 1979}
+    func(**movie)  # WRONG! Movie is of type dict[str, object]
 
-    # These desugar to:
-    def takes_open(*, name: str, year: int = ..., **kwargs: object) -> None: ...
-    def takes_extra(*, name: str, year: int = ..., **kwargs: int) -> None: ...
-    def takes_closed(*, name: str, year: int = ...) -> None: ...
+    typed_movie: Movie = {"name": "The Meaning of Life", "year": 1983}
+    func(**typed_movie)  # OK!
 
-After desugaring, the normal callable assignability rules should be applied.
-
-Unpacking a TypedDict as keyword argument types
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-An :term:`open` ``TypedDict`` can contain undeclared keys. Unpacking it in a call passes
-those items as extra keyword arguments::
-
-    class Animal(TypedDict):
-        name: str
-
-    class Dog(Animal):
-        breed: str
-
-    def takes_name(name: str): ...
-
-    def foo(**kwargs: Unpack[Animal]):
-        print(kwargs["name"].capitalize())
-
-    def bar(**kwargs: Unpack[Animal]):
-        takes_name(**kwargs)  # Error: kwargs may contain other keys
-
-    animal: Animal = Dog(name="Daisy", breed="Labrador")
-    foo(**animal)  # OK: foo ignores "breed"
-    bar(**animal)  # Fails at runtime: "breed" is passed to takes_name
-
-Type checkers should treat the :term:`extra items` of an unpacked ``TypedDict``
-(of type ``object`` if it is :term:`open`) as additional keyword arguments of that
-type, and report an error unless the callee accepts them: the extra items type must
-be assignable to the callee's ``**kwargs`` type, and to any keyword parameter the
-call does not otherwise provide. A callee without ``**kwargs`` cannot accept them.
-A callee with ``**kwargs: Unpack[TD]`` is first desugared as described in
-:ref:`unpack-kwargs-assignability`.
-
-To avoid the error in ``bar``, users should mark ``Animal`` with ``closed=True`` or pass the
-needed items explicitly, e.g. ``takes_name(name=kwargs["name"])``.
+    another_movie = {"name": "Life of Brian", "year": 1979}
+    func(**another_movie)  # Depends on the type checker.
 
 Using ``Unpack`` with types other than ``TypedDict``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
