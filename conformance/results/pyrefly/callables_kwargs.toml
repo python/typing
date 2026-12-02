@@ -4,26 +4,29 @@ Does not reject unpacking an open TypedDict in a call to a callable that has no 
 Does not reject unpacking an open TypedDict in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
 Does not treat an open TypedDict as having extra items of type `object` when checking against the target callable's `**kwargs` annotation.
 Incorrectly allows a callable taking `**kwargs: Unpack[Child]` to stand in for one taking `**kwargs: Unpack[Base]` when `Base` is open and `Child` adds a non-required `int` key.
+Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's `**kwargs: Unpack[...]` TypedDict.
 """
 conformance_automated = "Fail"
 errors_diff = """
 Line 205: Expected 1 errors
-Line 282: Expected 1 errors
-Line 284: Expected 1 errors
-Line 285: Expected 1 errors
-Line 287: Expected 1 errors
-Line 288: Expected 1 errors
-Line 289: Expected 1 errors
-Line 294: Expected 1 errors
-Line 295: Expected 1 errors
-Line 301: Expected 1 errors
-Line 303: Expected 1 errors
-Line 304: Expected 1 errors
-Line 306: Expected 1 errors
-Line 307: Expected 1 errors
-Line 308: Expected 1 errors
-Line 313: Expected 1 errors
-Line 314: Expected 1 errors
+Line 357: Expected 1 errors
+Line 359: Expected 1 errors
+Line 360: Expected 1 errors
+Line 362: Expected 1 errors
+Line 363: Expected 1 errors
+Line 364: Expected 1 errors
+Line 369: Expected 1 errors
+Line 370: Expected 1 errors
+Line 376: Expected 1 errors
+Line 378: Expected 1 errors
+Line 379: Expected 1 errors
+Line 381: Expected 1 errors
+Line 382: Expected 1 errors
+Line 383: Expected 1 errors
+Line 388: Expected 1 errors
+Line 389: Expected 1 errors
+Line 443: Expected 1 errors
+Line 444: Expected 1 errors
 """
 output = """
 ERROR callables_kwargs.py:55:10-12: Missing argument `v1` in function `func1` [missing-argument]
@@ -44,14 +47,15 @@ ERROR callables_kwargs.py:131:20-41: TypedDict key 'v1' in **kwargs overlaps wit
 ERROR callables_kwargs.py:142:21-30: `Unpack` in **kwargs annotation must be used only with a `TypedDict` [invalid-annotation]
 ERROR callables_kwargs.py:150:19-24: `(*, v1: int, v3: str, v2: str = '') -> None` is not assignable to `TDProtocol6` [bad-assignment]
 ERROR callables_kwargs.py:170:9-15: Class member `SubNoKwargs.method` overrides parent class `BaseUnpacked` in an inconsistent manner [bad-override]
-ERROR callables_kwargs.py:322:25-29: Unexpected keyword argument `year` in function `takes_open` [unexpected-keyword]
-ERROR callables_kwargs.py:323:27-31: Unexpected keyword argument `year` in function `takes_closed` [unexpected-keyword]
-ERROR callables_kwargs.py:338:16-23: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [unexpected-keyword]
-ERROR callables_kwargs.py:339:27-34: Extra items of type `int` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [bad-argument-type]
-ERROR callables_kwargs.py:341:16-24: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [unexpected-keyword]
-ERROR callables_kwargs.py:342:27-35: Extra items of type `int` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [bad-argument-type]
-ERROR callables_kwargs.py:344:18-25: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [unexpected-keyword]
-ERROR callables_kwargs.py:345:18-26: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [unexpected-keyword]
-ERROR callables_kwargs.py:346:37-44: Extra items of type `int` are not assignable to parameter `label` with type `str` in function `takes_optional_label_int_kwargs` [bad-argument-type]
-ERROR callables_kwargs.py:347:37-45: Extra items of type `int` are not assignable to parameter `label` with type `str` in function `takes_optional_label_int_kwargs` [bad-argument-type]
+ERROR callables_kwargs.py:397:25-29: Unexpected keyword argument `year` in function `takes_open` [unexpected-keyword]
+ERROR callables_kwargs.py:398:27-31: Unexpected keyword argument `year` in function `takes_closed` [unexpected-keyword]
+ERROR callables_kwargs.py:400:41-43: Keyword argument `year` with type `Literal['']` is not assignable to parameter `**kwargs` with type `int` in function `takes_extra_items_int` [bad-argument-type]
+ERROR callables_kwargs.py:415:16-23: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [unexpected-keyword]
+ERROR callables_kwargs.py:416:27-34: Extra items of type `int` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [bad-argument-type]
+ERROR callables_kwargs.py:418:16-24: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [unexpected-keyword]
+ERROR callables_kwargs.py:419:27-35: Extra items of type `int` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [bad-argument-type]
+ERROR callables_kwargs.py:421:18-25: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [unexpected-keyword]
+ERROR callables_kwargs.py:422:18-26: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [unexpected-keyword]
+ERROR callables_kwargs.py:423:37-44: Extra items of type `int` are not assignable to parameter `label` with type `str` in function `takes_optional_label_int_kwargs` [bad-argument-type]
+ERROR callables_kwargs.py:424:37-45: Extra items of type `int` are not assignable to parameter `label` with type `str` in function `takes_optional_label_int_kwargs` [bad-argument-type]
 """

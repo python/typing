@@ -9,6 +9,8 @@ Does not check the type of an unpacked TypedDict's extra items against the targe
 Does not reject unpacking a TypedDict that sets `extra_items` in a call to a callable that has no `**kwargs`.
 Does not reject unpacking a TypedDict that sets `extra_items` in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
 When `Base` is open and `Child` adds a non-required `int` key, incorrectly allows a callable taking `**kwargs: Unpack[Child]` to stand in for one taking `**kwargs: Unpack[Base]` and rejects the reverse assignment.
+Incorrectly rejects assigning a callable whose `**kwargs` is an unpacked open TypedDict to an equivalent callable with `**kwargs: object`.
+Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's `**kwargs: Unpack[...]` TypedDict.
 """
 output = """
 callables_kwargs.py:27: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
@@ -33,44 +35,59 @@ callables_kwargs.py:131: error: Overlap between parameter names and ** TypedDict
 callables_kwargs.py:142: error: Unpack item in ** parameter must be a TypedDict  [misc]
 callables_kwargs.py:206: error: Incompatible types in assignment (expression has type "def func8(**kwargs: **TDBase) -> None", variable has type "TDProtocol10")  [assignment]
 callables_kwargs.py:206: note: "TDProtocol10.__call__" has type "def __call__(self, **kwargs: **TDChild) -> None"
-callables_kwargs.py:224: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
-callables_kwargs.py:228: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
-callables_kwargs.py:232: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
-callables_kwargs.py:322: error: Unexpected keyword argument "year" for "takes_open"  [call-arg]
-callables_kwargs.py:323: error: Unexpected keyword argument "year" for "takes_closed"  [call-arg]
+callables_kwargs.py:216: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
+callables_kwargs.py:265: error: Incompatible types in assignment (expression has type "def func8(**kwargs: **TDBase) -> None", variable has type "TDProtocol11")  [assignment]
+callables_kwargs.py:265: note: "TDProtocol11.__call__" has type "def __call__(self, *, x: int, **kwargs: object) -> None"
+callables_kwargs.py:269: error: Incompatible types in assignment (expression has type "def func13(**kwargs: **TDExtraInt) -> None", variable has type "TDProtocol15")  [assignment]
+callables_kwargs.py:269: note: "TDProtocol15.__call__" has type "def __call__(self, *, x: int, **kwargs: int) -> None"
+callables_kwargs.py:299: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
+callables_kwargs.py:303: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
+callables_kwargs.py:307: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
+callables_kwargs.py:397: error: Unexpected keyword argument "year" for "takes_open"  [call-arg]
+callables_kwargs.py:398: error: Unexpected keyword argument "year" for "takes_closed"  [call-arg]
+callables_kwargs.py:399: error: Unexpected keyword argument "year" for "takes_extra_items_int"  [call-arg]
+callables_kwargs.py:400: error: Unexpected keyword argument "year" for "takes_extra_items_int"  [call-arg]
+callables_kwargs.py:447: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]
 """
 conformance_automated = "Fail"
 errors_diff = """
 Line 150: Expected 1 errors
 Line 170: Expected 1 errors
 Line 205: Expected 1 errors
-Line 282: Expected 1 errors
-Line 284: Expected 1 errors
-Line 285: Expected 1 errors
-Line 287: Expected 1 errors
-Line 288: Expected 1 errors
-Line 289: Expected 1 errors
-Line 294: Expected 1 errors
-Line 295: Expected 1 errors
-Line 301: Expected 1 errors
-Line 303: Expected 1 errors
-Line 304: Expected 1 errors
-Line 306: Expected 1 errors
-Line 307: Expected 1 errors
-Line 308: Expected 1 errors
-Line 313: Expected 1 errors
-Line 314: Expected 1 errors
-Line 338: Expected 1 errors
-Line 339: Expected 1 errors
-Line 341: Expected 1 errors
-Line 342: Expected 1 errors
-Line 344: Expected 1 errors
-Line 345: Expected 1 errors
-Line 346: Expected 1 errors
-Line 347: Expected 1 errors
+Line 357: Expected 1 errors
+Line 359: Expected 1 errors
+Line 360: Expected 1 errors
+Line 362: Expected 1 errors
+Line 363: Expected 1 errors
+Line 364: Expected 1 errors
+Line 369: Expected 1 errors
+Line 370: Expected 1 errors
+Line 376: Expected 1 errors
+Line 378: Expected 1 errors
+Line 379: Expected 1 errors
+Line 381: Expected 1 errors
+Line 382: Expected 1 errors
+Line 383: Expected 1 errors
+Line 388: Expected 1 errors
+Line 389: Expected 1 errors
+Line 415: Expected 1 errors
+Line 416: Expected 1 errors
+Line 418: Expected 1 errors
+Line 419: Expected 1 errors
+Line 421: Expected 1 errors
+Line 422: Expected 1 errors
+Line 423: Expected 1 errors
+Line 424: Expected 1 errors
+Line 443: Expected 1 errors
+Line 444: Expected 1 errors
 Line 27: Unexpected errors ['callables_kwargs.py:27: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
 Line 206: Unexpected errors ['callables_kwargs.py:206: error: Incompatible types in assignment (expression has type "def func8(**kwargs: **TDBase) -> None", variable has type "TDProtocol10")  [assignment]']
-Line 224: Unexpected errors ['callables_kwargs.py:224: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
-Line 228: Unexpected errors ['callables_kwargs.py:228: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
-Line 232: Unexpected errors ['callables_kwargs.py:232: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
+Line 216: Unexpected errors ['callables_kwargs.py:216: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
+Line 265: Unexpected errors ['callables_kwargs.py:265: error: Incompatible types in assignment (expression has type "def func8(**kwargs: **TDBase) -> None", variable has type "TDProtocol11")  [assignment]']
+Line 269: Unexpected errors ['callables_kwargs.py:269: error: Incompatible types in assignment (expression has type "def func13(**kwargs: **TDExtraInt) -> None", variable has type "TDProtocol15")  [assignment]']
+Line 299: Unexpected errors ['callables_kwargs.py:299: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
+Line 303: Unexpected errors ['callables_kwargs.py:303: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
+Line 307: Unexpected errors ['callables_kwargs.py:307: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
+Line 399: Unexpected errors ['callables_kwargs.py:399: error: Unexpected keyword argument "year" for "takes_extra_items_int"  [call-arg]']
+Line 447: Unexpected errors ['callables_kwargs.py:447: error: Unexpected keyword argument "extra_items" for "__init_subclass__" of "TypedDict"  [call-arg]']
 """

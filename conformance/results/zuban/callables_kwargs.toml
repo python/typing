@@ -3,21 +3,24 @@ notes = """
 Does not reject unpacking an open TypedDict in a call to a callable that has no `**kwargs`.
 Does not reject unpacking an open TypedDict in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
 Does not reject unpacking an open TypedDict in a call to a callable whose `**kwargs` is typed with a TypedDict whose `extra_items` type is narrower than `object`.
+Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's `**kwargs: Unpack[...]` TypedDict.
 """
 conformance_automated = "Fail"
 errors_diff = """
-Line 282: Expected 1 errors
-Line 285: Expected 1 errors
-Line 288: Expected 1 errors
-Line 289: Expected 1 errors
-Line 294: Expected 1 errors
-Line 295: Expected 1 errors
-Line 301: Expected 1 errors
-Line 304: Expected 1 errors
-Line 307: Expected 1 errors
-Line 308: Expected 1 errors
-Line 313: Expected 1 errors
-Line 314: Expected 1 errors
+Line 357: Expected 1 errors
+Line 360: Expected 1 errors
+Line 363: Expected 1 errors
+Line 364: Expected 1 errors
+Line 369: Expected 1 errors
+Line 370: Expected 1 errors
+Line 376: Expected 1 errors
+Line 379: Expected 1 errors
+Line 382: Expected 1 errors
+Line 383: Expected 1 errors
+Line 388: Expected 1 errors
+Line 389: Expected 1 errors
+Line 443: Expected 1 errors
+Line 444: Expected 1 errors
 """
 output = """
 callables_kwargs.py:55: error: Missing named argument "v1" for "func1"  [call-arg]
@@ -46,18 +49,19 @@ callables_kwargs.py:170: note:          def method(self, **kwargs: Unpack[TDPers
 callables_kwargs.py:170: note:      Subclass:
 callables_kwargs.py:170: note:          def method(self, *, name: str, age: int) -> None
 callables_kwargs.py:205: error: Incompatible types in assignment (expression has type "def func9(**kwargs: Unpack[TDChild]) -> None", variable has type "TDProtocol9")  [assignment]
-callables_kwargs.py:284: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenImplicit"; expected "str"  [arg-type]
-callables_kwargs.py:287: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenImplicit"; expected "str"  [arg-type]
-callables_kwargs.py:303: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenExplicit"; expected "str"  [arg-type]
-callables_kwargs.py:306: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenExplicit"; expected "str"  [arg-type]
-callables_kwargs.py:322: error: Unexpected keyword argument "year" for "takes_open"  [call-arg]
-callables_kwargs.py:323: error: Unexpected keyword argument "year" for "takes_closed"  [call-arg]
-callables_kwargs.py:338: error: Too many arguments for "takes_name"  [call-arg]
-callables_kwargs.py:339: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
-callables_kwargs.py:341: error: Too many arguments for "takes_name"  [call-arg]
-callables_kwargs.py:342: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
-callables_kwargs.py:344: error: Argument 1 to "takes_closed" has incompatible type "**TDExtraItems"; expected "Never"  [arg-type]
-callables_kwargs.py:345: error: Argument 1 to "takes_closed" has incompatible type "**TDExtraItems"; expected "Never"  [arg-type]
-callables_kwargs.py:346: error: Argument 1 to "takes_optional_label_int_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
-callables_kwargs.py:347: error: Argument 1 to "takes_optional_label_int_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
+callables_kwargs.py:359: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenImplicit"; expected "str"  [arg-type]
+callables_kwargs.py:362: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenImplicit"; expected "str"  [arg-type]
+callables_kwargs.py:378: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenExplicit"; expected "str"  [arg-type]
+callables_kwargs.py:381: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDOpenExplicit"; expected "str"  [arg-type]
+callables_kwargs.py:397: error: Unexpected keyword argument "year" for "takes_open"  [call-arg]
+callables_kwargs.py:398: error: Unexpected keyword argument "year" for "takes_closed"  [call-arg]
+callables_kwargs.py:400: error: Argument "year" to "takes_extra_items_int" has incompatible type "str"; expected "int"  [arg-type]
+callables_kwargs.py:415: error: Too many arguments for "takes_name"  [call-arg]
+callables_kwargs.py:416: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
+callables_kwargs.py:418: error: Too many arguments for "takes_name"  [call-arg]
+callables_kwargs.py:419: error: Argument 1 to "takes_name_str_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
+callables_kwargs.py:421: error: Argument 1 to "takes_closed" has incompatible type "**TDExtraItems"; expected "Never"  [arg-type]
+callables_kwargs.py:422: error: Argument 1 to "takes_closed" has incompatible type "**TDExtraItems"; expected "Never"  [arg-type]
+callables_kwargs.py:423: error: Argument 1 to "takes_optional_label_int_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
+callables_kwargs.py:424: error: Argument 1 to "takes_optional_label_int_kwargs" has incompatible type "**TDExtraItems"; expected "str"  [arg-type]
 """

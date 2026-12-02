@@ -206,6 +206,81 @@ v10: TDProtocol9 = func9  # E: `y` may be passed as an extra item of type `objec
 v11: TDProtocol10 = func8  # OK
 
 
+# An Unpack annotation is equivalent to its desugared signature.
+
+
+class TDClosedInt(TypedDict, closed=True):
+    x: int
+
+
+class TDExtraInt(TypedDict, extra_items=int):
+    x: int
+
+
+class TDProtocol11(Protocol):
+    def __call__(self, *, x: int, **kwargs: object) -> None:
+        ...
+
+
+class TDProtocol12(Protocol):
+    def __call__(self, **kwargs: Unpack[TDClosedInt]) -> None:
+        ...
+
+
+class TDProtocol13(Protocol):
+    def __call__(self, *, x: int) -> None:
+        ...
+
+
+class TDProtocol14(Protocol):
+    def __call__(self, **kwargs: Unpack[TDExtraInt]) -> None:
+        ...
+
+
+class TDProtocol15(Protocol):
+    def __call__(self, *, x: int, **kwargs: int) -> None:
+        ...
+
+
+def func10(*, x: int, **kwargs: object) -> None:
+    ...
+
+
+def func11(**kwargs: Unpack[TDClosedInt]) -> None:
+    ...
+
+
+def func12(*, x: int) -> None:
+    ...
+
+
+def func13(**kwargs: Unpack[TDExtraInt]) -> None:
+    ...
+
+
+def func14(*, x: int, **kwargs: int) -> None:
+    ...
+
+
+v12: TDProtocol11 = func8  # OK
+v13: TDProtocol9 = func10  # OK
+v14: TDProtocol13 = func11  # OK
+v15: TDProtocol12 = func12  # OK
+v16: TDProtocol15 = func13  # OK
+v17: TDProtocol14 = func14  # OK
+
+
+class TDClosedObject(TypedDict, closed=True):
+    x: object
+
+
+def func15(**kwargs: Unpack[TDClosedObject]) -> None:
+    ...
+
+
+v18: TDProtocol12 = func15  # OK
+
+
 # Specification: https://typing.readthedocs.io/en/latest/spec/callables.html#unpacking-a-typeddict-as-keyword-argument-types
 
 
@@ -321,6 +396,8 @@ def explicit_extra_keyword() -> None:
     # > an error if an unrecognized argument is provided explicitly
     takes_open(name="", year=2007)  # E?: unrecognized keyword argument
     takes_closed(name="", year=2007)  # E: unrecognized keyword argument
+    takes_extra_items_int(name="", year=2007)  # OK
+    takes_extra_items_int(name="", year="")  # E: extra keyword argument must be `int`
 
 
 def kwargs_closed(value: TDClosed, **kwargs: Unpack[TDClosed]) -> None:
@@ -360,3 +437,20 @@ def kwargs_extra_items_never(value: TDExtraItemsNever, **kwargs: Unpack[TDExtraI
     takes_name_str_kwargs(**kwargs)
     takes_closed(**value)
     takes_closed(**kwargs)
+
+
+def unpack_into_unpack(value: TDBase, **kwargs: Unpack[TDBase]) -> None:
+    func9(**value)  # E: an extra item of type `object` may be passed as `y`
+    func9(**kwargs)  # E: an extra item of type `object` may be passed as `y`
+
+
+class TDNotRequiredExtraStr(TypedDict, extra_items=str):
+    x: NotRequired[int]
+
+
+def takes_optional_x_str_kwargs(*, x: int = 0, **kwargs: str) -> None:
+    ...
+
+
+def declared_key_not_extra(value: TDNotRequiredExtraStr) -> None:
+    takes_optional_x_str_kwargs(**value)  # OK: extra items cannot have `x`
