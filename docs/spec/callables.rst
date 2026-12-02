@@ -178,7 +178,19 @@ For example::
     def takes_extra(*, name: str, year: int = ..., **kwargs: int) -> None: ...
     def takes_closed(*, name: str, year: int = ...) -> None: ...
 
-After desugaring, the normal callable rules should be applied.
+After desugaring, the normal callable rules should be applied, with one exception:
+if the ``TypedDict`` used for annotating ``**kwargs`` is :term:`open`, type checkers may emit
+an error if an unrecognized argument is provided explicitly::
+
+    takes_open(name="No Country for Old Men", rating=5)  # Unrecognized item, maybe error
+    takes_extra(name="No Country for Old Men", rating=5)  # OK
+    takes_closed(name="No Country for Old Men", rating=5)  # Unrecognized item, error
+
+    class RatedMovie(MovieOpen):
+        rating: int
+
+    movie: MovieOpen = RatedMovie(name="No Country for Old Men", rating=5)
+    takes_open(**movie)  # OK: "rating" is supplied via unpacking
 
 Keyword collisions
 ^^^^^^^^^^^^^^^^^^
@@ -220,33 +232,6 @@ However, it *will* prevent the item from being modified in the body of the funct
         kwargs["key1"] = 3  # Type check error: key1 is readonly
 
     fn: Function = impl  # Accepted by type checker: function signatures are identical
-
-Extra items
-^^^^^^^^^^^
-
-If the ``TypedDict`` used for annotating ``**kwargs`` is defined to allow
-:term:`extra items`, arbitrary additional keyword arguments of the right
-type may be passed to the function. If the ``TypedDict`` is :term:`closed`, type checkers
-should emit an error if an unrecognized argument is provided. If the ``TypedDict`` is :term:`open`,
-type checkers may emit an error if the argument is provided explicitly, but should not emit an
-error if the argument is supplied via unpacking::
-
-    class MovieOpen(TypedDict):
-        name: str
-
-    class MovieClosed(TypedDict, closed=True):
-        name: str
-
-    class MovieExtra(TypedDict, extra_items=int):
-        name: str
-
-    def takes_open(**kwargs: Unpack[MovieOpen]) -> None: ...
-    def takes_extra(**kwargs: Unpack[MovieExtra]) -> None: ...
-    def takes_closed(**kwargs: Unpack[MovieClosed]) -> None: ...
-
-    takes_open(name="No Country for Old Men", year=2007) # Unrecognized item, maybe error
-    takes_extra(name="No Country for Old Men", year=2007) # OK
-    takes_closed(name="No Country for Old Men", year=2007) # Unrecognized item, error
 
 Unpacking a ``TypedDict`` as keyword argument types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -317,8 +317,8 @@ def open_explicit(value:TDOpenExplicit, **kwargs: Unpack[TDOpenExplicit]) -> Non
 
 
 def explicit_extra_keyword() -> None:
-    # > If the ``TypedDict`` is :term:`open`, type checkers may emit an error if the argument
-    # > is provided explicitly, but should not emit an error if the argument is supplied via unpacking
+    # > if the ``TypedDict`` used for annotating ``**kwargs`` is :term:`open`, type checkers may emit
+    # > an error if an unrecognized argument is provided explicitly
     takes_open(name="", year=2007)  # E?: unrecognized keyword argument
     takes_closed(name="", year=2007)  # E: unrecognized keyword argument
 
