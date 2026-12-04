@@ -1440,6 +1440,7 @@
                                 <li>When <code>Base</code> is open and <code>Child</code> adds a non-required <code>int</code> key, incorrectly allows a callable taking <code>**kwargs: Unpack[Child]</code> to stand in for one taking <code>**kwargs: Unpack[Base]</code> and rejects the reverse assignment.</li>
                                 <li>Incorrectly rejects assigning a callable whose <code>**kwargs</code> is an unpacked open TypedDict to an equivalent callable with <code>**kwargs: object</code>.</li>
                                 <li>Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's <code>**kwargs: Unpack[...]</code> TypedDict.</li>
+                                <li>Incorrectly rejects unpacking a TypedDict with an extra key when calling a function with <code>**kwargs</code> typed with an open TypedDict.</li>
                             </ul>
                         </td>
                         <td class="partially-conformant tooltip">
@@ -1447,6 +1448,7 @@
                             <ul class="notes">
                                 <li>Does not reject unpacking an open TypedDict in a call to a callable that has no <code>**kwargs</code>.</li>
                                 <li>Does not reject unpacking an open TypedDict in a call to a callable whose <code>**kwargs</code> is typed with a closed TypedDict.</li>
+                                <li>Incorrectly rejects unpacking a TypedDict with an extra key when calling a function with <code>**kwargs</code> typed with an open TypedDict.</li>
                             </ul>
                         </td>
                         <td class="partially-conformant tooltip">
@@ -1483,6 +1485,7 @@
                                 <li>Does not reject unpacking an open TypedDict in a call to a callable whose <code>**kwargs</code> is typed with a closed TypedDict.</li>
                                 <li>Does not reject unpacking an open TypedDict in a call to a callable whose <code>**kwargs</code> is typed with a TypedDict whose <code>extra_items</code> type is narrower than <code>object</code>.</li>
                                 <li>Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's <code>**kwargs: Unpack[...]</code> TypedDict.</li>
+                                <li>Incorrectly rejects unpacking a TypedDict with an extra key when calling a function with <code>**kwargs</code> typed with an open TypedDict.</li>
                             </ul>
                         </td>
                     </tr>

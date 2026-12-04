@@ -243,10 +243,10 @@ A ``TypedDict`` that is unpacked in a function call may be converted into normal
 3. An explicit :term:`extra items` is turned into an arbitrary number of keyword arguments of the same type.
 4. An :term:`open` ``TypedDict`` provides an arbitrary number of keyword arguments of type ``object``.
 
-If extra arguments are provided through :term:`extra items` or an :term:`open` ``TypedDict``, the callee must declare ``**kwargs``.
+If the ``TypedDict`` can contain extra items, the callee's desugared signature must accept arbitrary keyword names.
 
-Type checkers should ensure the extra arguments are compatible with the type of the callee's ``**kwargs``, as well as any keyword parameters
-that might not be supplied by previous arguments or other items of the ``TypedDict``.
+Type checkers should ensure the extra arguments are compatible with the type of the callee's ``**kwargs``,
+as well as any keyword parameters an extra item could bind to.
 
 Function calls with standard dictionaries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

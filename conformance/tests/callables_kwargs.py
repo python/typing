@@ -350,9 +350,6 @@ def takes_extra_items_int(**kwargs: Unpack[TDExtraItems]) -> None:
     ...
 
 
-# > Type checkers should treat the :term:`extra items` of an unpacked ``TypedDict`` (of type ``object`` if it is :term:`open`) as additional keyword arguments of that
-# > type, and report an error unless the callee accepts them: the extra items type must be assignable to the callee's ``**kwargs`` type, and to any keyword parameter [...]
-
 def open_implicit(value: TDOpenImplicit, **kwargs: Unpack[TDOpenImplicit]) -> None:
     takes_name(**value)  # E: a subtype may contain unknown keys
     takes_name_kwargs(**value)
@@ -392,12 +389,16 @@ def open_explicit(value:TDOpenExplicit, **kwargs: Unpack[TDOpenExplicit]) -> Non
 
 
 def explicit_extra_keyword() -> None:
-    # > if the ``TypedDict`` used for annotating ``**kwargs`` is :term:`open`, type checkers may emit
+    # > If the ``TypedDict`` used for annotating ``**kwargs`` is :term:`open`, type checkers may emit
     # > an error if an unrecognized argument is provided explicitly
     takes_open(name="", year=2007)  # E?: unrecognized keyword argument
     takes_closed(name="", year=2007)  # E: unrecognized keyword argument
     takes_extra_items_int(name="", year=2007)  # OK
     takes_extra_items_int(name="", year="")  # E: extra keyword argument must be `int`
+
+
+def forward(child: TDChild) -> None:
+    func8(**child)  # OK
 
 
 def kwargs_closed(value: TDClosed, **kwargs: Unpack[TDClosed]) -> None:
