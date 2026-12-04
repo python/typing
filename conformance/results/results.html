@@ -1452,11 +1452,7 @@
                         <td class="partially-conformant tooltip">
                             Partial
                             <ul class="notes">
-                                <li>Does not reject unpacking an open TypedDict in a call to a callable that has no <code>**kwargs</code>.</li>
-                                <li>Does not reject unpacking an open TypedDict in a call to a callable whose <code>**kwargs</code> is typed with a closed TypedDict.</li>
-                                <li>Does not treat an open TypedDict as having extra items of type <code>object</code> when checking against the callee's <code>**kwargs</code> annotation.</li>
                                 <li>Incorrectly allows a callable taking <code>**kwargs: Unpack[Child]</code> to stand in for one taking <code>**kwargs: Unpack[Base]</code> when <code>Base</code> is open and <code>Child</code> adds a non-required <code>int</code> key.</li>
-                                <li>Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's <code>**kwargs: Unpack[...]</code> TypedDict.</li>
                             </ul>
                         </td>
                         <td class="partially-conformant tooltip">

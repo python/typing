@@ -1,32 +1,10 @@
 conformant = "Partial"
 notes = """
-Does not reject unpacking an open TypedDict in a call to a callable that has no `**kwargs`.
-Does not reject unpacking an open TypedDict in a call to a callable whose `**kwargs` is typed with a closed TypedDict.
-Does not treat an open TypedDict as having extra items of type `object` when checking against the callee's `**kwargs` annotation.
 Incorrectly allows a callable taking `**kwargs: Unpack[Child]` to stand in for one taking `**kwargs: Unpack[Base]` when `Base` is open and `Child` adds a non-required `int` key.
-Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's `**kwargs: Unpack[...]` TypedDict.
 """
 conformance_automated = "Fail"
 errors_diff = """
 Line 205: Expected 1 errors
-Line 357: Expected 1 errors
-Line 359: Expected 1 errors
-Line 360: Expected 1 errors
-Line 362: Expected 1 errors
-Line 363: Expected 1 errors
-Line 364: Expected 1 errors
-Line 369: Expected 1 errors
-Line 370: Expected 1 errors
-Line 376: Expected 1 errors
-Line 378: Expected 1 errors
-Line 379: Expected 1 errors
-Line 381: Expected 1 errors
-Line 382: Expected 1 errors
-Line 383: Expected 1 errors
-Line 388: Expected 1 errors
-Line 389: Expected 1 errors
-Line 443: Expected 1 errors
-Line 444: Expected 1 errors
 """
 output = """
 ERROR callables_kwargs.py:55:10-12: Missing argument `v1` in function `func1` [missing-argument]
@@ -47,6 +25,22 @@ ERROR callables_kwargs.py:131:20-41: TypedDict key 'v1' in **kwargs overlaps wit
 ERROR callables_kwargs.py:142:21-30: `Unpack` in **kwargs annotation must be used only with a `TypedDict` [invalid-annotation]
 ERROR callables_kwargs.py:150:19-24: `(*, v1: int, v3: str, v2: str = '') -> None` is not assignable to `TDProtocol6` [bad-assignment]
 ERROR callables_kwargs.py:170:9-15: Class member `SubNoKwargs.method` overrides parent class `BaseUnpacked` in an inconsistent manner [bad-override]
+ERROR callables_kwargs.py:357:16-23: `TDOpenImplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [open-unpacking]
+ERROR callables_kwargs.py:359:27-34: Extra items of type `object` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [open-unpacking]
+ERROR callables_kwargs.py:360:16-24: `TDOpenImplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [open-unpacking]
+ERROR callables_kwargs.py:362:27-35: Extra items of type `object` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [open-unpacking]
+ERROR callables_kwargs.py:363:18-25: `TDOpenImplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [open-unpacking]
+ERROR callables_kwargs.py:364:18-26: `TDOpenImplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [open-unpacking]
+ERROR callables_kwargs.py:369:27-34: Extra items of type `object` are not assignable to parameter `kwargs` with type `int` in function `takes_extra_items_int` [open-unpacking]
+ERROR callables_kwargs.py:370:27-35: Extra items of type `object` are not assignable to parameter `kwargs` with type `int` in function `takes_extra_items_int` [open-unpacking]
+ERROR callables_kwargs.py:376:16-23: `TDOpenExplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [open-unpacking]
+ERROR callables_kwargs.py:378:27-34: Extra items of type `object` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [open-unpacking]
+ERROR callables_kwargs.py:379:16-24: `TDOpenExplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_name` [open-unpacking]
+ERROR callables_kwargs.py:381:27-35: Extra items of type `object` are not assignable to parameter `kwargs` with type `str` in function `takes_name_str_kwargs` [open-unpacking]
+ERROR callables_kwargs.py:382:18-25: `TDOpenExplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [open-unpacking]
+ERROR callables_kwargs.py:383:18-26: `TDOpenExplicit` may contain extra items of type `object`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [open-unpacking]
+ERROR callables_kwargs.py:388:27-34: Extra items of type `object` are not assignable to parameter `kwargs` with type `int` in function `takes_extra_items_int` [open-unpacking]
+ERROR callables_kwargs.py:389:27-35: Extra items of type `object` are not assignable to parameter `kwargs` with type `int` in function `takes_extra_items_int` [open-unpacking]
 ERROR callables_kwargs.py:397:25-29: Unexpected keyword argument `year` in function `takes_open` [unexpected-keyword]
 ERROR callables_kwargs.py:398:27-31: Unexpected keyword argument `year` in function `takes_closed` [unexpected-keyword]
 ERROR callables_kwargs.py:400:41-43: Keyword argument `year` with type `Literal['']` is not assignable to parameter `**kwargs` with type `int` in function `takes_extra_items_int` [bad-argument-type]
@@ -58,4 +52,6 @@ ERROR callables_kwargs.py:421:18-25: `TDExtraItems` may contain extra items of t
 ERROR callables_kwargs.py:422:18-26: `TDExtraItems` may contain extra items of type `int`, which cannot be unpacked into a callable that accepts no extra keyword arguments in function `takes_closed` [unexpected-keyword]
 ERROR callables_kwargs.py:423:37-44: Extra items of type `int` are not assignable to parameter `label` with type `str` in function `takes_optional_label_int_kwargs` [bad-argument-type]
 ERROR callables_kwargs.py:424:37-45: Extra items of type `int` are not assignable to parameter `label` with type `str` in function `takes_optional_label_int_kwargs` [bad-argument-type]
+ERROR callables_kwargs.py:443:11-18: Extra items of type `object` are not assignable to parameter `y` with type `int` in function `func9` [open-unpacking]
+ERROR callables_kwargs.py:444:11-19: Extra items of type `object` are not assignable to parameter `y` with type `int` in function `func9` [open-unpacking]
 """
