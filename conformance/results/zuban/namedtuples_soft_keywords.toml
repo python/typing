@@ -1,0 +1,45 @@
+conformant = "Partial"
+notes = """
+Incorrectly rejects "match", "case" and "type" as field names for collections.namedtuple().
+"""
+conformance_automated = "Fail"
+errors_diff = """
+Line 8: Unexpected errors ['namedtuples_soft_keywords.py:8: error: "namedtuple()" field name "match" is a keyword  [misc]']
+Line 9: Unexpected errors ['namedtuples_soft_keywords.py:9: error: Unexpected keyword argument "match" for "SoftKeywordMatch"  [call-arg]']
+Line 10: Unexpected errors ['namedtuples_soft_keywords.py:10: error: "SoftKeywordMatch" has no attribute "match"  [attr-defined]']
+Line 12: Unexpected errors ['namedtuples_soft_keywords.py:12: error: "namedtuple()" field name "case" is a keyword  [misc]']
+Line 13: Unexpected errors ['namedtuples_soft_keywords.py:13: error: Unexpected keyword argument "case" for "SoftKeywordCase"  [call-arg]']
+Line 14: Unexpected errors ['namedtuples_soft_keywords.py:14: error: "SoftKeywordCase" has no attribute "case"  [attr-defined]']
+Line 16: Unexpected errors ['namedtuples_soft_keywords.py:16: error: "namedtuple()" field name "type" is a keyword  [misc]']
+Line 17: Unexpected errors ['namedtuples_soft_keywords.py:17: error: Unexpected keyword argument "type" for "SoftKeywordType"  [call-arg]']
+Line 18: Unexpected errors ['namedtuples_soft_keywords.py:18: error: "SoftKeywordType" has no attribute "type"  [attr-defined]']
+Line 39: Unexpected errors ['namedtuples_soft_keywords.py:39: error: "NamedTuple()" field name "match" is a keyword  [misc]']
+Line 40: Unexpected errors ['namedtuples_soft_keywords.py:40: error: Unexpected keyword argument "match" for "SoftKeywordFuncFormMatch"  [call-arg]']
+Line 41: Unexpected errors ['namedtuples_soft_keywords.py:41: error: "SoftKeywordFuncFormMatch" has no attribute "match"  [attr-defined]']
+Line 43: Unexpected errors ['namedtuples_soft_keywords.py:43: error: "NamedTuple()" field name "case" is a keyword  [misc]']
+Line 44: Unexpected errors ['namedtuples_soft_keywords.py:44: error: Unexpected keyword argument "case" for "SoftKeywordFuncFormCase"  [call-arg]']
+Line 45: Unexpected errors ['namedtuples_soft_keywords.py:45: error: "SoftKeywordFuncFormCase" has no attribute "case"  [attr-defined]']
+Line 47: Unexpected errors ['namedtuples_soft_keywords.py:47: error: "NamedTuple()" field name "type" is a keyword  [misc]']
+Line 48: Unexpected errors ['namedtuples_soft_keywords.py:48: error: Unexpected keyword argument "type" for "SoftKeywordFuncFormType"  [call-arg]']
+Line 49: Unexpected errors ['namedtuples_soft_keywords.py:49: error: "SoftKeywordFuncFormType" has no attribute "type"  [attr-defined]']
+"""
+output = """
+namedtuples_soft_keywords.py:8: error: "namedtuple()" field name "match" is a keyword  [misc]
+namedtuples_soft_keywords.py:9: error: Unexpected keyword argument "match" for "SoftKeywordMatch"  [call-arg]
+namedtuples_soft_keywords.py:10: error: "SoftKeywordMatch" has no attribute "match"  [attr-defined]
+namedtuples_soft_keywords.py:12: error: "namedtuple()" field name "case" is a keyword  [misc]
+namedtuples_soft_keywords.py:13: error: Unexpected keyword argument "case" for "SoftKeywordCase"  [call-arg]
+namedtuples_soft_keywords.py:14: error: "SoftKeywordCase" has no attribute "case"  [attr-defined]
+namedtuples_soft_keywords.py:16: error: "namedtuple()" field name "type" is a keyword  [misc]
+namedtuples_soft_keywords.py:17: error: Unexpected keyword argument "type" for "SoftKeywordType"  [call-arg]
+namedtuples_soft_keywords.py:18: error: "SoftKeywordType" has no attribute "type"  [attr-defined]
+namedtuples_soft_keywords.py:39: error: "NamedTuple()" field name "match" is a keyword  [misc]
+namedtuples_soft_keywords.py:40: error: Unexpected keyword argument "match" for "SoftKeywordFuncFormMatch"  [call-arg]
+namedtuples_soft_keywords.py:41: error: "SoftKeywordFuncFormMatch" has no attribute "match"  [attr-defined]
+namedtuples_soft_keywords.py:43: error: "NamedTuple()" field name "case" is a keyword  [misc]
+namedtuples_soft_keywords.py:44: error: Unexpected keyword argument "case" for "SoftKeywordFuncFormCase"  [call-arg]
+namedtuples_soft_keywords.py:45: error: "SoftKeywordFuncFormCase" has no attribute "case"  [attr-defined]
+namedtuples_soft_keywords.py:47: error: "NamedTuple()" field name "type" is a keyword  [misc]
+namedtuples_soft_keywords.py:48: error: Unexpected keyword argument "type" for "SoftKeywordFuncFormType"  [call-arg]
+namedtuples_soft_keywords.py:49: error: "SoftKeywordFuncFormType" has no attribute "type"  [attr-defined]
+"""
