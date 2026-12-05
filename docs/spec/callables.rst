@@ -248,25 +248,6 @@ If the ``TypedDict`` can contain extra items, the callee's desugared signature m
 Type checkers should ensure the extra arguments are compatible with the type of the callee's ``**kwargs``,
 as well as any keyword parameters an extra item could bind to.
 
-Function calls with standard dictionaries
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Passing a dictionary of type ``dict[str, object]`` as a ``**kwargs`` argument
-to a function that has ``**kwargs`` annotated with ``Unpack`` must generate a
-type checker error. On the other hand, the behavior for functions using
-standard, untyped dictionaries can depend on the type checker. For example::
-
-    def func(**kwargs: Unpack[Movie]) -> None: ...
-
-    movie: dict[str, object] = {"name": "Life of Brian", "year": 1979}
-    func(**movie)  # WRONG! Movie is of type dict[str, object]
-
-    typed_movie: Movie = {"name": "The Meaning of Life", "year": 1983}
-    func(**typed_movie)  # OK!
-
-    another_movie = {"name": "Life of Brian", "year": 1979}
-    func(**another_movie)  # Depends on the type checker.
-
 Using ``Unpack`` with types other than ``TypedDict``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

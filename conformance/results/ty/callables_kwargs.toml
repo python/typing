@@ -6,51 +6,51 @@ Does not reject unpacking an open TypedDict in a call to a callable whose `**kwa
 Does not check an unpacked open TypedDict's extra items against non-required keys of the callee's `**kwargs: Unpack[...]` TypedDict.
 """
 errors_diff = """
+Line 351: Expected 1 errors
 Line 354: Expected 1 errors
 Line 357: Expected 1 errors
-Line 360: Expected 1 errors
-Line 361: Expected 1 errors
+Line 358: Expected 1 errors
+Line 370: Expected 1 errors
 Line 373: Expected 1 errors
 Line 376: Expected 1 errors
-Line 379: Expected 1 errors
-Line 380: Expected 1 errors
-Line 444: Expected 1 errors
-Line 445: Expected 1 errors
+Line 377: Expected 1 errors
+Line 441: Expected 1 errors
+Line 442: Expected 1 errors
 """
 output = """
 callables_kwargs.py:55:5: error[missing-argument] No arguments provided for required parameters `v1`, `v3` of function `func1`
 callables_kwargs.py:61:5: error[missing-argument] No arguments provided for required parameters `v1`, `v3` of function `func1`
 callables_kwargs.py:61:11: error[too-many-positional-arguments] Too many positional arguments to function `func1`: expected 0, got 3
-callables_kwargs.py:67:11: error[invalid-argument-type] Argument to function `func1` is incorrect: Expected `int`, found `str`
-callables_kwargs.py:70:11: error[invalid-argument-type] Argument to function `func1` is incorrect: Expected `str`, found `int | str`
-callables_kwargs.py:72:17: error[parameter-already-assigned] Multiple values provided for parameter `v1` of function `func1`
-callables_kwargs.py:73:11: error[invalid-argument-type] Argument to function `func2` is incorrect: Expected `str`, found `Literal[1]`
-callables_kwargs.py:73:14: error[parameter-already-assigned] Multiple values provided for parameter `v3` of function `func2`
-callables_kwargs.py:74:17: error[parameter-already-assigned] Multiple values provided for parameter `v1` of function `func2`
-callables_kwargs.py:121:19: error[invalid-assignment] Object of type `def func1(*, v1: int, v2: str = ..., v3: str, **kwargs: object) -> None` is not assignable to `TDProtocol3`
-callables_kwargs.py:122:19: error[invalid-assignment] Object of type `def func1(*, v1: int, v2: str = ..., v3: str, **kwargs: object) -> None` is not assignable to `TDProtocol4`
-callables_kwargs.py:123:19: error[invalid-assignment] Object of type `def func1(*, v1: int, v2: str = ..., v3: str, **kwargs: object) -> None` is not assignable to `TDProtocol5`
-callables_kwargs.py:131:20: error[invalid-type-form] Parameter `v1` overlaps with unpacked TypedDict key in `**kwargs` annotation
-callables_kwargs.py:142:21: error[invalid-type-form] Unpacked value for `**kwargs` must be a TypedDict, not `T@func6`
-callables_kwargs.py:150:19: error[invalid-assignment] Object of type `def func7(*, v1: int, v3: str, v2: str = "") -> None` is not assignable to `TDProtocol6`
-callables_kwargs.py:170:9: error[incompatible-method-override] Invalid override of method `method`: Definition is incompatible with `BaseUnpacked.method`
-callables_kwargs.py:205:20: error[invalid-assignment] Object of type `def func9(*, x: int, y: int = ..., **kwargs: object) -> None` is not assignable to `TDProtocol9`
+callables_kwargs.py:64:11: error[invalid-argument-type] Argument to function `func1` is incorrect: Expected `int`, found `str`
+callables_kwargs.py:67:11: error[invalid-argument-type] Argument to function `func1` is incorrect: Expected `str`, found `int | str`
+callables_kwargs.py:69:17: error[parameter-already-assigned] Multiple values provided for parameter `v1` of function `func1`
+callables_kwargs.py:70:11: error[invalid-argument-type] Argument to function `func2` is incorrect: Expected `str`, found `Literal[1]`
+callables_kwargs.py:70:14: error[parameter-already-assigned] Multiple values provided for parameter `v3` of function `func2`
+callables_kwargs.py:71:17: error[parameter-already-assigned] Multiple values provided for parameter `v1` of function `func2`
+callables_kwargs.py:118:19: error[invalid-assignment] Object of type `def func1(*, v1: int, v2: str = ..., v3: str, **kwargs: object) -> None` is not assignable to `TDProtocol3`
+callables_kwargs.py:119:19: error[invalid-assignment] Object of type `def func1(*, v1: int, v2: str = ..., v3: str, **kwargs: object) -> None` is not assignable to `TDProtocol4`
+callables_kwargs.py:120:19: error[invalid-assignment] Object of type `def func1(*, v1: int, v2: str = ..., v3: str, **kwargs: object) -> None` is not assignable to `TDProtocol5`
+callables_kwargs.py:128:20: error[invalid-type-form] Parameter `v1` overlaps with unpacked TypedDict key in `**kwargs` annotation
+callables_kwargs.py:139:21: error[invalid-type-form] Unpacked value for `**kwargs` must be a TypedDict, not `T@func6`
+callables_kwargs.py:147:19: error[invalid-assignment] Object of type `def func7(*, v1: int, v3: str, v2: str = "") -> None` is not assignable to `TDProtocol6`
+callables_kwargs.py:167:9: error[incompatible-method-override] Invalid override of method `method`: Definition is incompatible with `BaseUnpacked.method`
+callables_kwargs.py:202:20: error[invalid-assignment] Object of type `def func9(*, x: int, y: int = ..., **kwargs: object) -> None` is not assignable to `TDProtocol9`
+callables_kwargs.py:353:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `str`
 callables_kwargs.py:356:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `str`
-callables_kwargs.py:359:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `str`
-callables_kwargs.py:366:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
-callables_kwargs.py:367:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
+callables_kwargs.py:363:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
+callables_kwargs.py:364:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
+callables_kwargs.py:372:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `str`
 callables_kwargs.py:375:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `str`
-callables_kwargs.py:378:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `str`
-callables_kwargs.py:385:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
-callables_kwargs.py:386:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
-callables_kwargs.py:395:27: error[unknown-argument] Argument `year` does not match any known parameter of function `takes_closed`
-callables_kwargs.py:397:36: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Expected `int`, found `Literal[""]`
+callables_kwargs.py:382:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
+callables_kwargs.py:383:27: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Possible extra items in unpacked open `TypedDict` have type `object`, expected `int`
+callables_kwargs.py:392:27: error[unknown-argument] Argument `year` does not match any known parameter of function `takes_closed`
+callables_kwargs.py:394:36: error[invalid-argument-type] Argument to function `takes_extra_items_int` is incorrect: Expected `int`, found `Literal[""]`
+callables_kwargs.py:413:16: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_name`
+callables_kwargs.py:414:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Expected `str`, found `int`
 callables_kwargs.py:416:16: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_name`
 callables_kwargs.py:417:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Expected `str`, found `int`
-callables_kwargs.py:419:16: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_name`
-callables_kwargs.py:420:27: error[invalid-argument-type] Argument to function `takes_name_str_kwargs` is incorrect: Expected `str`, found `int`
-callables_kwargs.py:422:18: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_closed`
-callables_kwargs.py:423:18: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_closed`
-callables_kwargs.py:424:37: error[invalid-argument-type] Argument to function `takes_optional_label_int_kwargs` is incorrect: Expected `str`, found `int`
-callables_kwargs.py:425:37: error[invalid-argument-type] Argument to function `takes_optional_label_int_kwargs` is incorrect: Expected `str`, found `int`
+callables_kwargs.py:419:18: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_closed`
+callables_kwargs.py:420:18: error[unknown-argument] Unpacked argument may contain keyword arguments that do not match any known parameter of function `takes_closed`
+callables_kwargs.py:421:37: error[invalid-argument-type] Argument to function `takes_optional_label_int_kwargs` is incorrect: Expected `str`, found `int`
+callables_kwargs.py:422:37: error[invalid-argument-type] Argument to function `takes_optional_label_int_kwargs` is incorrect: Expected `str`, found `int`
 """
