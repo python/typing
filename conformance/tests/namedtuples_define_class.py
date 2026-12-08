@@ -146,3 +146,22 @@ Property[str]("", 3.1)  # E
 
 class Unit(NamedTuple, object):  # E
     name: str
+
+
+# Soft keywords are still valid identifiers and are valid field names in a
+# NamedTuple.
+
+
+class SoftKeywords(NamedTuple):
+    match: int  # OK
+    case: int  # OK
+    type: int  # OK
+    lazy: int  # OK
+
+
+def f(i: int):
+    softkw = SoftKeywords(match=i, case=i, type=i, lazy=i)
+    assert_type(softkw.match, int)  # OK
+    assert_type(softkw.case, int)  # OK
+    assert_type(softkw.type, int)  # OK
+    assert_type(softkw.lazy, int)  # OK

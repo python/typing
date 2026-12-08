@@ -3,7 +3,7 @@ Tests NamedTuple definitions using the functional syntax.
 """
 
 from collections import namedtuple
-from typing import NamedTuple
+from typing import NamedTuple, assert_type, Any
 
 # Specification: https://typing.readthedocs.io/en/latest/spec/namedtuples.html#defining-named-tuples
 
@@ -54,16 +54,47 @@ NT2 = namedtuple("NT2", ["abc", "def"])  # E?: illegal field name
 NT3 = namedtuple("NT3", ["abc", "def"], rename=False)  # E?: illegal field name
 NT4 = namedtuple("NT4", ["abc", "_d"], rename=False)  # E?: illegal field name
 
-NT5 = namedtuple("NT5", ["abc", "def"], rename=True)  # OK
-NT5(abc="", _1="")  # OK
+NT5 = namedtuple("NT5", ["abc", "type", "def"], rename=True)  # OK
+NT5(abc="", type="", _2="")  # OK
 NT6 = namedtuple("NT6", ["abc", "_d"], rename=True)  # OK
 NT6(abc="", _1="")  # OK
+
+NT7 = namedtuple("NT7", ["match"])  # OK
+NT8 = NamedTuple("NT8", [("match", int)])  # OK
+NT9 = namedtuple("NT9", ["case"])  # OK
+NT10 = NamedTuple("NT10", [("case", int)])  # OK
+NT11 = namedtuple("NT11", ["type"])  # OK
+NT12 = NamedTuple("NT12", [("type", int)])  # OK
+NT13 = namedtuple("NT13", ["lazy"])  # OK
+NT14 = NamedTuple("NT14", [("lazy", int)])  # OK
+
+
+def f(i: int):
+    nt7 = NT7(match=i)  # OK
+    nt8 = NT8(match=i)  # OK
+    assert_type(nt7.match, Any)  # OK
+    assert_type(nt8.match, int)  # OK
+
+    nt9 = NT9(case=i)  # OK
+    nt10 = NT10(case=i)  # OK
+    assert_type(nt9.case, Any)  # OK
+    assert_type(nt10.case, int)  # OK
+
+    nt11 = NT11(type=i)  # OK
+    nt12 = NT12(type=i)  # OK
+    assert_type(nt11.type, Any)  # OK
+    assert_type(nt12.type, int)  # OK
+
+    nt13 = NT13(lazy=i)  # OK
+    nt14 = NT14(lazy=i)  # OK
+    assert_type(nt13.lazy, Any)  # OK
+    assert_type(nt14.lazy, int)  # OK
 
 
 # > The ``namedtuple`` function also supports a ``defaults`` keyword argument that
 # > specifies default values for the fields. Type checkers may support this.
 
-NT7 = namedtuple("NT7", "a b c", defaults=(1, 2))
-NT7(1)  # OK
-NT7(1, 2, 3)  # OK
-NT7()  # E: too few arguments
+NT15 = namedtuple("NT15", "a b c", defaults=(1, 2))
+NT15(1)  # OK
+NT15(1, 2, 3)  # OK
+NT15()  # E: too few arguments

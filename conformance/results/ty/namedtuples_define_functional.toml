@@ -15,5 +15,5 @@ namedtuples_define_functional.py:52:25: error[invalid-named-tuple] Duplicate fie
 namedtuples_define_functional.py:53:25: error[invalid-named-tuple] Field name `def` in `namedtuple()` cannot be a Python keyword: Will raise `ValueError` at runtime
 namedtuples_define_functional.py:54:25: error[invalid-named-tuple] Field name `def` in `namedtuple()` cannot be a Python keyword: Will raise `ValueError` at runtime
 namedtuples_define_functional.py:55:25: error[invalid-named-tuple] Field name `_d` in `namedtuple()` cannot start with an underscore: Will raise `ValueError` at runtime
-namedtuples_define_functional.py:69:1: error[missing-argument] No argument provided for required parameter `a`
+namedtuples_define_functional.py:100:1: error[missing-argument] No argument provided for required parameter `a`
 """

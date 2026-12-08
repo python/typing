@@ -1,5 +1,28 @@
-conformance_automated = "Pass"
+conformant = "Partial"
+notes = """
+Incorrectly rejects "match", "case" and "type" as field names for collections.namedtuple().
+"""
+conformance_automated = "Fail"
 errors_diff = """
+Line 58: Unexpected errors ['namedtuples_define_functional.py:58: error: Unexpected keyword argument "type" for "NT5"  [call-arg]']
+Line 62: Unexpected errors ['namedtuples_define_functional.py:62: error: "namedtuple()" field name "match" is a keyword  [misc]']
+Line 63: Unexpected errors ['namedtuples_define_functional.py:63: error: "NamedTuple()" field name "match" is a keyword  [misc]']
+Line 64: Unexpected errors ['namedtuples_define_functional.py:64: error: "namedtuple()" field name "case" is a keyword  [misc]']
+Line 65: Unexpected errors ['namedtuples_define_functional.py:65: error: "NamedTuple()" field name "case" is a keyword  [misc]']
+Line 66: Unexpected errors ['namedtuples_define_functional.py:66: error: "namedtuple()" field name "type" is a keyword  [misc]']
+Line 67: Unexpected errors ['namedtuples_define_functional.py:67: error: "NamedTuple()" field name "type" is a keyword  [misc]']
+Line 73: Unexpected errors ['namedtuples_define_functional.py:73: error: Unexpected keyword argument "match" for "NT7"  [call-arg]']
+Line 74: Unexpected errors ['namedtuples_define_functional.py:74: error: Unexpected keyword argument "match" for "NT8"  [call-arg]']
+Line 75: Unexpected errors ['namedtuples_define_functional.py:75: error: "NT7" has no attribute "match"  [attr-defined]']
+Line 76: Unexpected errors ['namedtuples_define_functional.py:76: error: Expression is of type "Any", not "int"  [misc]', 'namedtuples_define_functional.py:76: error: "NT8" has no attribute "match"  [attr-defined]']
+Line 78: Unexpected errors ['namedtuples_define_functional.py:78: error: Unexpected keyword argument "case" for "NT9"  [call-arg]']
+Line 79: Unexpected errors ['namedtuples_define_functional.py:79: error: Unexpected keyword argument "case" for "NT10"  [call-arg]']
+Line 80: Unexpected errors ['namedtuples_define_functional.py:80: error: "NT9" has no attribute "case"  [attr-defined]']
+Line 81: Unexpected errors ['namedtuples_define_functional.py:81: error: Expression is of type "Any", not "int"  [misc]', 'namedtuples_define_functional.py:81: error: "NT10" has no attribute "case"  [attr-defined]']
+Line 83: Unexpected errors ['namedtuples_define_functional.py:83: error: Unexpected keyword argument "type" for "NT11"  [call-arg]']
+Line 84: Unexpected errors ['namedtuples_define_functional.py:84: error: Unexpected keyword argument "type" for "NT12"  [call-arg]']
+Line 85: Unexpected errors ['namedtuples_define_functional.py:85: error: "NT11" has no attribute "type"  [attr-defined]']
+Line 86: Unexpected errors ['namedtuples_define_functional.py:86: error: Expression is of type "Any", not "int"  [misc]', 'namedtuples_define_functional.py:86: error: "NT12" has no attribute "type"  [attr-defined]']
 """
 output = """
 namedtuples_define_functional.py:16: error: Missing positional argument "y" in call to "Point1"  [call-arg]
@@ -14,5 +37,27 @@ namedtuples_define_functional.py:52: error: "namedtuple()" has duplicate field n
 namedtuples_define_functional.py:53: error: "namedtuple()" field name "def" is a keyword  [misc]
 namedtuples_define_functional.py:54: error: "namedtuple()" field name "def" is a keyword  [misc]
 namedtuples_define_functional.py:55: error: "namedtuple()" field name "_d" starts with an underscore  [misc]
-namedtuples_define_functional.py:69: error: Missing positional argument "a" in call to "NT7"  [call-arg]
+namedtuples_define_functional.py:58: error: Unexpected keyword argument "type" for "NT5"  [call-arg]
+namedtuples_define_functional.py:62: error: "namedtuple()" field name "match" is a keyword  [misc]
+namedtuples_define_functional.py:63: error: "NamedTuple()" field name "match" is a keyword  [misc]
+namedtuples_define_functional.py:64: error: "namedtuple()" field name "case" is a keyword  [misc]
+namedtuples_define_functional.py:65: error: "NamedTuple()" field name "case" is a keyword  [misc]
+namedtuples_define_functional.py:66: error: "namedtuple()" field name "type" is a keyword  [misc]
+namedtuples_define_functional.py:67: error: "NamedTuple()" field name "type" is a keyword  [misc]
+namedtuples_define_functional.py:73: error: Unexpected keyword argument "match" for "NT7"  [call-arg]
+namedtuples_define_functional.py:74: error: Unexpected keyword argument "match" for "NT8"  [call-arg]
+namedtuples_define_functional.py:75: error: "NT7" has no attribute "match"  [attr-defined]
+namedtuples_define_functional.py:76: error: Expression is of type "Any", not "int"  [misc]
+namedtuples_define_functional.py:76: error: "NT8" has no attribute "match"  [attr-defined]
+namedtuples_define_functional.py:78: error: Unexpected keyword argument "case" for "NT9"  [call-arg]
+namedtuples_define_functional.py:79: error: Unexpected keyword argument "case" for "NT10"  [call-arg]
+namedtuples_define_functional.py:80: error: "NT9" has no attribute "case"  [attr-defined]
+namedtuples_define_functional.py:81: error: Expression is of type "Any", not "int"  [misc]
+namedtuples_define_functional.py:81: error: "NT10" has no attribute "case"  [attr-defined]
+namedtuples_define_functional.py:83: error: Unexpected keyword argument "type" for "NT11"  [call-arg]
+namedtuples_define_functional.py:84: error: Unexpected keyword argument "type" for "NT12"  [call-arg]
+namedtuples_define_functional.py:85: error: "NT11" has no attribute "type"  [attr-defined]
+namedtuples_define_functional.py:86: error: Expression is of type "Any", not "int"  [misc]
+namedtuples_define_functional.py:86: error: "NT12" has no attribute "type"  [attr-defined]
+namedtuples_define_functional.py:100: error: Missing positional argument "a" in call to "NT15"  [call-arg]
 """
