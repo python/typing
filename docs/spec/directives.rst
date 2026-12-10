@@ -187,12 +187,16 @@ indicating that the particular overload is deprecated. The decorator may also be
 applied to the overload implementation function, indicating that the entire function
 is deprecated.
 
+:py:func:`warnings.deprecated` is a class, and it may be subclassed. Type checkers
+should treat instances of ``deprecated`` the same as instances of its subclasses.
+
 The decorator takes the following arguments:
 
 * A required positional-only argument representing the deprecation message.
 * Two keyword-only arguments, ``category`` and ``stacklevel``, controlling
   runtime behavior. These are not relevant to type checker behavior so they are
   not further described in this specification.
+* A subclass may add keyword-only arguments which are also ignored by type checkers.
 
 The positional-only argument is of type ``str`` and contains a message that should
 be shown by the type checker when it encounters a usage of the decorated object.
