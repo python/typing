@@ -7,7 +7,7 @@ Tests the warnings.deprecated function.
 # Specification: https://typing.readthedocs.io/en/latest/spec/directives.html#deprecated
 # See also https://peps.python.org/pep-0702/
 
-from typing import Protocol, override
+from typing import LiteralString, Protocol, override
 from typing_extensions import deprecated
 
 # > Type checkers should produce a diagnostic whenever they encounter a usage of an object
@@ -23,6 +23,28 @@ import _directives_deprecated_library as library
 
 library.norwegian_blue(1)  # E: Use of deprecated function norwegian_blue
 map(library.norwegian_blue, [1, 2, 3])  # E: Use of deprecated function norwegian_blue
+
+
+# > Type checkers should treat a decorator that is an instance of a subclass of
+# > ``warnings.deprecated`` [...] the same as ``@deprecated`` itself
+
+
+class deprecated_since(deprecated):
+    def __init__(self, message: LiteralString, /, *, since: str) -> None:
+        super().__init__(message)
+        self.since = since
+
+
+@deprecated_since("Be less silly", since="1.0")
+def blep() -> None: ...
+
+
+@deprecated_since("Use fresh ones instead", since="1.0")
+class OldEggs: ...
+
+
+blep()  # E: Use of deprecated function blep
+OldEggs()  # E: Use of deprecated class OldEggs
 
 
 # > For deprecated overloads, this includes all calls that resolve to the deprecated overload.
