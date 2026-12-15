@@ -1,6 +1,10 @@
-conformant = "Pass"
-conformance_automated = "Pass"
+conformant = "Partial"
+notes = """
+Rejects `TypeIs[Writable]` for a `Readable` parameter even though the types overlap.
+"""
+conformance_automated = "Fail"
 errors_diff = """
+Line 211: Unexpected errors ['narrowing_typeis.py:211:38 - error: Return type of TypeIs ("Writable") is not consistent with value parameter type ("Readable") (reportGeneralTypeIssues)']
 """
 output = """
 narrowing_typeis.py:110:9 - error: User-defined type guard functions and methods must have at least one input parameter (reportGeneralTypeIssues)
@@ -31,6 +35,9 @@ narrowing_typeis.py:196:18 - error: Argument of type "(val: object) -> TypeIs[bo
       "TypeIs[bool]" is not assignable to "TypeIs[int]"
         Type parameter "T@TypeIs" is invariant, but "bool" is not the same as "int"
       "bool" is not assignable to "TypeIs[int]" (reportArgumentType)
-narrowing_typeis.py:200:27 - error: Return type of TypeIs ("str") is not consistent with value parameter type ("int") (reportGeneralTypeIssues)
-narrowing_typeis.py:204:45 - error: Return type of TypeIs ("list[int]") is not consistent with value parameter type ("list[object]") (reportGeneralTypeIssues)
+narrowing_typeis.py:211:38 - error: Return type of TypeIs ("Writable") is not consistent with value parameter type ("Readable") (reportGeneralTypeIssues)
+narrowing_typeis.py:221:16 - error: Cannot access attribute "write" for class "Readable"
+  Attribute "write" is unknown (reportAttributeAccessIssue)
+narrowing_typeis.py:228:34 - error: Return type of TypeIs ("str") is not consistent with value parameter type ("int") (reportGeneralTypeIssues)
+narrowing_typeis.py:232:52 - error: Return type of TypeIs ("list[int]") is not consistent with value parameter type ("list[object]") (reportGeneralTypeIssues)
 """
