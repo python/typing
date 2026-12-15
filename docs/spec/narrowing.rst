@@ -147,9 +147,6 @@ To specify the behavior of ``TypeIs``, we use the following terminology:
         else:
             assert_type(val, NN)
 
-The return type ``R`` must be :term:`assignable` to ``I``. The type checker
-should emit an error if this condition is not met.
-
 Formally, type *NP* should be narrowed to :math:`A \land R`,
 the intersection of *A* and *R*, and type *NN* should be narrowed to
 :math:`A \land \neg R`, the intersection of *A* and the complement of *R*.
@@ -191,13 +188,33 @@ argument's previously-known type::
         else:
             assert_type(x, int)
 
-It is an error to narrow to a type that is not :term:`assignable` to the input
-type::
+The input and return types can overlap without either being :term:`assignable`
+to the other::
 
     from typing import TypeIs
 
-    def is_str(x: int) -> TypeIs[str]:  # Type checker error
-        ...
+    class Readable:
+        def read(self) -> bytes: raise NotImplementedError
+
+    class Writable:
+        def write(self, data: bytes) -> None: raise NotImplementedError
+
+    def is_writable(stream: Readable) -> TypeIs[Writable]:  # OK
+        return isinstance(stream, Writable)
+
+    def check_stream_narrowing(stream: Readable) -> None:
+        if is_writable(stream):
+            stream.read()  # OK
+            stream.write(b"test")  # OK
+
+A type narrowing function whose ``TypeIs`` return type is disjoint from the
+input type can be sound, but is unlikely to be useful, so type checkers may
+issue a diagnostic::
+
+    from typing import TypeIs
+
+    def is_str(x: int) -> TypeIs[str]:  # Optional diagnostic: disjoint types
+        return isinstance(x, str)
 
 ``TypeIs`` is also valid as the return type of a callable, for example
 in callback protocols and in the ``Callable`` :term:`special form`. In these
