@@ -87,16 +87,7 @@ Types like ``Literal[]`` or ``Literal`` are illegal.
 Legal parameterizations
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-This section describes what exactly constitutes a legal ``Literal[...]`` type:
-what values may and may not be used as parameters.
-
-In short, a ``Literal[...]`` type may be parameterized by one or more literal
-expressions, and nothing else.
-
 .. _literal-legal-parameters:
-
-Legal parameters for ``Literal``
-""""""""""""""""""""""""""""""""
 
 ``Literal`` may be parameterized with literal ``int``, ``str``, ``bytes``,
 and ``bool`` objects, instances of ``enum.Enum`` subclasses, and ``None``. So for example, all of
@@ -117,15 +108,9 @@ the following would be legal::
    Literal[Color.RED]
    Literal[None]
 
-The only exceptions to this rule are the unary ``-`` (minus) and unary
-``+`` (plus) for ints: types like ``Literal[-5]`` and ``Literal[+1]``
-are *accepted*.
-
-**Note:** Since the type ``None`` is inhabited by just a single
-value, the types ``None`` and ``Literal[None]`` are exactly equivalent.
-Type checkers may simplify ``Literal[None]`` into just ``None``.
-
-Arbitrary expressions like ``Literal[3 + 4]`` or
+The unary ``-`` (minus) and ``+`` (plus) are acceptable when used with
+ints within ``Literal``: types like ``Literal[-5]`` and ``Literal[+1]``
+are *accepted*. Arbitrary expressions like ``Literal[3 + 4]`` or
 ``Literal["foo".replace("o", "b")]`` are not allowed.
 
 ``Literal`` may also be parameterized by other literal types, or type aliases
