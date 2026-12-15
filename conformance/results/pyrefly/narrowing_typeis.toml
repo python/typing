@@ -15,7 +15,8 @@ ERROR narrowing_typeis.py:174:17-30: Argument `(val: object) -> TypeIs[int]` is 
 ERROR narrowing_typeis.py:175:14-30: Argument `(val: object) -> TypeGuard[int]` is not assignable to parameter `f` with type `(object) -> TypeIs[int]` in function `takes_typeis` [bad-argument-type]
 ERROR narrowing_typeis.py:196:18-29: Argument `(val: object) -> TypeIs[bool]` is not assignable to parameter `f` with type `(object) -> TypeIs[int]` in function `takes_int_typeis` [bad-argument-type]
 ERROR narrowing_typeis.py:211:5-16: Return type `Writable` must be assignable to the first argument type `Readable` [bad-function-definition]
-ERROR narrowing_typeis.py:221:9-21: Object of class `Readable` has no attribute `write` [missing-attribute]
-ERROR narrowing_typeis.py:228:5-22: Return type `str` must be assignable to the first argument type `int` [bad-function-definition]
-ERROR narrowing_typeis.py:232:5-31: Return type `list[int]` must be assignable to the first argument type `list[object]` [bad-function-definition]
+ERROR narrowing_typeis.py:219:22-24: Argument `Literal[42]` is not assignable to parameter `data` with type `bytes` in function `Writable.write` [bad-argument-type]
+ERROR narrowing_typeis.py:222:9-21: Object of class `Readable` has no attribute `write` [missing-attribute]
+ERROR narrowing_typeis.py:229:5-22: Return type `str` must be assignable to the first argument type `int` [bad-function-definition]
+ERROR narrowing_typeis.py:233:5-31: Return type `list[int]` must be assignable to the first argument type `list[object]` [bad-function-definition]
 """

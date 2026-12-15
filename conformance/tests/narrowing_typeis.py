@@ -216,6 +216,7 @@ def check_stream_narrowing(stream: Readable) -> None:
     if is_writable(stream):
         stream.read()  # OK
         stream.write(b"test")  # OK
+        stream.write(42)  # E
     else:
         stream.read()  # OK
         stream.write(b"test")  # E

@@ -36,8 +36,10 @@ narrowing_typeis.py:196:18 - error: Argument of type "(val: object) -> TypeIs[bo
         Type parameter "T@TypeIs" is invariant, but "bool" is not the same as "int"
       "bool" is not assignable to "TypeIs[int]" (reportArgumentType)
 narrowing_typeis.py:211:38 - error: Return type of TypeIs ("Writable") is not consistent with value parameter type ("Readable") (reportGeneralTypeIssues)
-narrowing_typeis.py:221:16 - error: Cannot access attribute "write" for class "Readable"
+narrowing_typeis.py:219:22 - error: Argument of type "Literal[42]" cannot be assigned to parameter "data" of type "bytes" in function "write"
+  "Literal[42]" is not assignable to "bytes" (reportArgumentType)
+narrowing_typeis.py:222:16 - error: Cannot access attribute "write" for class "Readable"
   Attribute "write" is unknown (reportAttributeAccessIssue)
-narrowing_typeis.py:228:34 - error: Return type of TypeIs ("str") is not consistent with value parameter type ("int") (reportGeneralTypeIssues)
-narrowing_typeis.py:232:52 - error: Return type of TypeIs ("list[int]") is not consistent with value parameter type ("list[object]") (reportGeneralTypeIssues)
+narrowing_typeis.py:229:34 - error: Return type of TypeIs ("str") is not consistent with value parameter type ("int") (reportGeneralTypeIssues)
+narrowing_typeis.py:233:52 - error: Return type of TypeIs ("list[int]") is not consistent with value parameter type ("list[object]") (reportGeneralTypeIssues)
 """

@@ -12,9 +12,10 @@ narrowing_typeis.py:174: error: Argument 1 to "takes_typeguard" has incompatible
 narrowing_typeis.py:175: error: Argument 1 to "takes_typeis" has incompatible type "Callable[[object], TypeGuard[int]]"; expected "Callable[[object], TypeIs[int]]"  [arg-type]
 narrowing_typeis.py:196: error: Argument 1 to "takes_int_typeis" has incompatible type "Callable[[object], TypeIs[bool]]"; expected "Callable[[object], TypeIs[int]]"  [arg-type]
 narrowing_typeis.py:211: error: Narrowed type "Writable" is not a subtype of input type "Readable"  [narrowed-type-not-subtype]
-narrowing_typeis.py:221: error: "Readable" has no attribute "write"  [attr-defined]
-narrowing_typeis.py:228: error: Narrowed type "str" is not a subtype of input type "int"  [narrowed-type-not-subtype]
-narrowing_typeis.py:232: error: Narrowed type "list[int]" is not a subtype of input type "list[object]"  [narrowed-type-not-subtype]
+narrowing_typeis.py:219: error: Argument 1 to "write" of "Writable" has incompatible type "int"; expected "bytes"  [arg-type]
+narrowing_typeis.py:222: error: "Readable" has no attribute "write"  [attr-defined]
+narrowing_typeis.py:229: error: Narrowed type "str" is not a subtype of input type "int"  [narrowed-type-not-subtype]
+narrowing_typeis.py:233: error: Narrowed type "list[int]" is not a subtype of input type "list[object]"  [narrowed-type-not-subtype]
 """
 conformance_automated = "Fail"
 errors_diff = """

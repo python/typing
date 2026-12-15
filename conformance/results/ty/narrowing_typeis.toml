@@ -10,7 +10,8 @@ narrowing_typeis.py:174:17: error[invalid-argument-type] Argument to function `t
 narrowing_typeis.py:175:14: error[invalid-argument-type] Argument to function `takes_typeis` is incorrect: Expected `(object, /) -> TypeIs[int]`, found `def is_int_typeguard(val: object) -> TypeGuard[int]`
 narrowing_typeis.py:196:18: error[invalid-argument-type] Argument to function `takes_int_typeis` is incorrect: Expected `(object, /) -> TypeIs[int]`, found `def bool_typeis(val: object) -> TypeIs[bool]`
 narrowing_typeis.py:211:38: warning[suspicious-type-is-narrowing] Narrowed type `Writable` is not assignable to the declared parameter type `Readable`
-narrowing_typeis.py:221:9: error[missing-attribute] Object of type `Readable & ~Writable` has no attribute `write`
-narrowing_typeis.py:228:34: error[disjoint-type-is-narrowing] Narrowed type `str` is disjoint from the declared parameter type `int`
-narrowing_typeis.py:232:52: error[disjoint-type-is-narrowing] Narrowed type `list[int]` is disjoint from the declared parameter type `list[object]`
+narrowing_typeis.py:219:22: error[invalid-argument-type] Argument to bound method `Writable.write` is incorrect: Expected `bytes`, found `Literal[42]`
+narrowing_typeis.py:222:9: error[missing-attribute] Object of type `Readable & ~Writable` has no attribute `write`
+narrowing_typeis.py:229:34: error[disjoint-type-is-narrowing] Narrowed type `str` is disjoint from the declared parameter type `int`
+narrowing_typeis.py:233:52: error[disjoint-type-is-narrowing] Narrowed type `list[int]` is disjoint from the declared parameter type `list[object]`
 """
