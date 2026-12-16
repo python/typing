@@ -1,6 +1,11 @@
-conformant = "Pass"
-conformance_automated = "Pass"
+conformant = "Partial"
+notes = """
+Does not treat subclasses of `deprecated` as deprecation decorators.
+"""
+conformance_automated = "Fail"
 errors_diff = """
+Line 46: Expected 1 errors
+Line 47: Expected 1 errors
 """
 output = """
 directives_deprecated.py:18:44 - error: The class "Ham" is deprecated
@@ -9,24 +14,24 @@ directives_deprecated.py:24:9 - error: The function "norwegian_blue" is deprecat
   It is pining for the fjords (reportDeprecated)
 directives_deprecated.py:25:13 - error: The function "norwegian_blue" is deprecated
   It is pining for the fjords (reportDeprecated)
-directives_deprecated.py:30:9 - error: The function "foo" is deprecated
+directives_deprecated.py:52:9 - error: The function "foo" is deprecated
   Only str will be allowed (reportDeprecated)
-directives_deprecated.py:34:7 - error: The class "Ham" is deprecated
+directives_deprecated.py:56:7 - error: The class "Ham" is deprecated
   Use Spam instead (reportDeprecated)
-directives_deprecated.py:41:5 - error: The method "__add__" in class "Spam" is deprecated
+directives_deprecated.py:63:5 - error: The method "__add__" in class "Spam" is deprecated
   There is enough spam in the world (reportDeprecated)
-directives_deprecated.py:42:1 - error: The method "__add__" in class "Spam" is deprecated
+directives_deprecated.py:64:1 - error: The method "__add__" in class "Spam" is deprecated
   There is enough spam in the world (reportDeprecated)
-directives_deprecated.py:44:6 - error: The getter for property "greasy" is deprecated
+directives_deprecated.py:66:6 - error: The getter for property "greasy" is deprecated
   All spam will be equally greasy (reportDeprecated)
-directives_deprecated.py:47:6 - error: The setter for property "shape" is deprecated
+directives_deprecated.py:69:6 - error: The setter for property "shape" is deprecated
   Shapes are becoming immutable (reportDeprecated)
-directives_deprecated.py:48:6 - error: The setter for property "shape" is deprecated
+directives_deprecated.py:70:6 - error: The setter for property "shape" is deprecated
   Shapes are becoming immutable (reportDeprecated)
-directives_deprecated.py:58:1 - error: The function "invocable" is deprecated
+directives_deprecated.py:80:1 - error: The function "invocable" is deprecated
   Deprecated (reportDeprecated)
-directives_deprecated.py:69:1 - error: The function "lorem" is deprecated
+directives_deprecated.py:91:1 - error: The function "lorem" is deprecated
   Deprecated (reportDeprecated)
-directives_deprecated.py:98:7 - error: The method "foo" in class "SupportsFoo1" is deprecated
+directives_deprecated.py:120:7 - error: The method "foo" in class "SupportsFoo1" is deprecated
   Deprecated (reportDeprecated)
 """
