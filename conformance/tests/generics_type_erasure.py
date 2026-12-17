@@ -1,6 +1,6 @@
 # Specification: https://typing.readthedocs.io/en/latest/spec/generics.html#instantiating-generic-classes-and-type-erasure
 
-from typing import Any, TypeVar, Generic, assert_type
+from typing import Any, TypeVar, Generic, assert_type, final
 
 T = TypeVar("T")
 
@@ -8,6 +8,7 @@ T = TypeVar("T")
 # > corresponding argument value is passed, the type of the corresponding
 # > argument(s) is substituted. Otherwise, Any is assumed.
 
+@final
 class Node(Generic[T]):
     label: T
     def __init__(self, label: T | None = None) -> None:

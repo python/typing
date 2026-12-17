@@ -71,33 +71,29 @@ class B(A):
 # > but they are not affected by type narrowing.
 
 
-def func3() -> None:
-    val1 = object()
+def func3(
+    val1: object, val2: object, val3: object, val4: object,
+    val5: object, val6: object, val7: object,
+) -> None:
     if A().tg_1(val1):
         assert_type(val1, int)
 
-    val2 = object()
     if A().tg_2(val2):
         assert_type(val2, int)
 
-    val3 = object()
     if A.tg_2(val3):
         assert_type(val3, int)
 
-    val4 = object()
     if A().tg_3(val4):
         assert_type(val4, int)
 
-    val5 = object()
     if A.tg_3(val5):
         assert_type(val5, int)
 
-    val6 = object()
     if B().tg4(val6):
         assert_type(val6, B)
 
-    val7 = object()
-    if B().tg4(val7):
+    if B().tg5(val7):
         assert_type(val7, B)
 
 

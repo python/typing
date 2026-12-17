@@ -13,5 +13,5 @@ output = """
 ./dataclasses_usage.py:128:0: Takes 1 positional arguments but 2 were given [incompatible_call]
 ./dataclasses_usage.py:131:0: Missing required argument 'y' [incompatible_call]
 ./dataclasses_usage.py:180:0: Takes 0 positional arguments but 1 were given [incompatible_call]
-./dataclasses_usage.py:246:0: Takes 2 positional arguments but 3 were given [incompatible_call]
+./dataclasses_usage.py:247:0: Takes 2 positional arguments but 3 were given [incompatible_call]
 """

@@ -1,7 +1,7 @@
 conformant = "Pass"
 output = """
 generics_defaults_specialization.py:30: error: Bad number of arguments for type alias, expected between 0 and 1, given 2  [type-arg]
-generics_defaults_specialization.py:58: error: The type "type[Foo]" is not generic and not indexable  [misc]
+generics_defaults_specialization.py:59: error: The type "type[Foo]" is not generic and not indexable  [misc]
 """
 conformance_automated = "Pass"
 errors_diff = """

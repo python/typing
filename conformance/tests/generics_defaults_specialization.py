@@ -7,7 +7,7 @@ default values.
 # > rules. If a type parameter has a default that hasn't been overridden, it should
 # > be treated like it was substituted into the type alias.
 
-from typing import Generic, TypeAlias, assert_type
+from typing import Generic, TypeAlias, assert_type, final
 from typing_extensions import TypeVar
 
 T1 = TypeVar("T1")
@@ -39,6 +39,7 @@ class SubclassMe(Generic[T1, DefaultStrT]):
     x: DefaultStrT
 
 
+@final
 class Bar(SubclassMe[int, DefaultStrT]): ...
 
 

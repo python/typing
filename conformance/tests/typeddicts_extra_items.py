@@ -307,8 +307,8 @@ int_str_mapping: Mapping[str, int | str] = extra_int3  # OK
 # > on such TypedDict types.
 
 def foo(movie: MovieExtraInt) -> None:
-    assert_type(list(movie.items()), list[tuple[str, int | str]])
-    assert_type(list(movie.values()), list[int | str])
+    assert_type(next(iter(movie.items())), tuple[str, int | str])
+    assert_type(next(iter(movie.values())), int | str)
 
 # > The TypedDict type is :term:`assignable` to ``dict[str, VT]`` if all
 # > items on the TypedDict type satisfy the following conditions:

@@ -8,7 +8,7 @@ Tests for type parameter default values that reference other type parameters.
 # > type parameter must be the same type (a ``TypeVar``'s default must be
 # > a ``TypeVar``, etc.).
 
-from typing import Any, Generic, assert_type
+from typing import Any, Generic, assert_type, final
 from typing_extensions import TypeVar
 
 DefaultStrT = TypeVar("DefaultStrT", default=str)
@@ -17,6 +17,7 @@ StopT = TypeVar("StopT", default=StartT)
 StepT = TypeVar("StepT", default=int | None)
 
 
+@final
 class slice(Generic[StartT, StopT, StepT]): ...
 
 
@@ -27,6 +28,7 @@ assert_type(slice[str, bool, complex](), slice[str, bool, complex])
 T2 = TypeVar("T2", default=DefaultStrT)
 
 
+@final
 class Foo(Generic[DefaultStrT, T2]):
     def __init__(self, a: DefaultStrT, b: T2) -> None: ...
 
@@ -87,6 +89,7 @@ Z1 = TypeVar("Z1")
 ListDefaultT = TypeVar("ListDefaultT", default=list[Z1])  # OK
 
 
+@final
 class Bar(Generic[Z1, ListDefaultT]):  # OK
     x: Z1
     y: ListDefaultT

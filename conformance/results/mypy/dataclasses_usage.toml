@@ -15,7 +15,7 @@ dataclasses_usage.py:89: error: Incompatible types in assignment (expression has
 dataclasses_usage.py:128: error: Too many arguments for "DC7"  [call-arg]
 dataclasses_usage.py:131: error: Missing positional argument "y" in call to "DC8"  [call-arg]
 dataclasses_usage.py:180: error: Too many arguments for "DC13"  [call-arg]
-dataclasses_usage.py:246: error: Too many arguments for "DC19"  [call-arg]
+dataclasses_usage.py:247: error: Too many arguments for "DC19"  [call-arg]
 """
 conformance_automated = "Pass"
 errors_diff = """

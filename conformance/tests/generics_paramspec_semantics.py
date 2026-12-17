@@ -5,7 +5,7 @@ Tests semantics of ParamSpec.
 # Specification: https://typing.readthedocs.io/en/latest/spec/generics.html#semantics
 
 
-from typing import Callable, Concatenate, Generic, ParamSpec, TypeVar, assert_type
+from typing import Callable, Concatenate, Generic, ParamSpec, TypeVar, assert_type, final
 
 P = ParamSpec("P")
 
@@ -64,6 +64,7 @@ func1(keyword_only_x, keyword_only_y)  # E
 U = TypeVar("U")
 
 
+@final
 class Y(Generic[U, P]):
     f: Callable[P, str]
     prop: U
