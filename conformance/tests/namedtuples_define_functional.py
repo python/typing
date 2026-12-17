@@ -70,23 +70,36 @@ NT14 = NamedTuple("NT14", [("lazy", int)])  # OK
 
 
 def f(i: int):
-    nt7 = NT7(match=i)  # OK
-    nt8 = NT8(match=i)  # OK
+    NT7(match=i)  # OK
+    NT8(match=i)  # OK
+    NT9(case=i)  # OK
+    NT10(case=i)  # OK
+    NT11(type=i)  # OK
+    NT12(type=i)  # OK
+    NT13(lazy=i)  # OK
+    NT14(lazy=i)  # OK
+
+
+# A checker may infer narrower field types for the constructor calls above.
+def check_fields(
+    nt7: NT7,
+    nt8: NT8,
+    nt9: NT9,
+    nt10: NT10,
+    nt11: NT11,
+    nt12: NT12,
+    nt13: NT13,
+    nt14: NT14,
+):
     assert_type(nt7.match, Any)  # OK
     assert_type(nt8.match, int)  # OK
 
-    nt9 = NT9(case=i)  # OK
-    nt10 = NT10(case=i)  # OK
     assert_type(nt9.case, Any)  # OK
     assert_type(nt10.case, int)  # OK
 
-    nt11 = NT11(type=i)  # OK
-    nt12 = NT12(type=i)  # OK
     assert_type(nt11.type, Any)  # OK
     assert_type(nt12.type, int)  # OK
 
-    nt13 = NT13(lazy=i)  # OK
-    nt14 = NT14(lazy=i)  # OK
     assert_type(nt13.lazy, Any)  # OK
     assert_type(nt14.lazy, int)  # OK
 
