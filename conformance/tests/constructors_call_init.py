@@ -5,11 +5,12 @@ method defined.
 
 # Specification: https://typing.readthedocs.io/en/latest/spec/constructors.html#init-method
 
-from typing import Any, Generic, Self, TypeVar, assert_type, overload
+from typing import Any, Generic, Self, TypeVar, assert_type, final, overload
 
 T = TypeVar("T")
 
 
+@final
 class Class1(Generic[T]):
     def __init__(self, x: T) -> None:
         pass
@@ -56,6 +57,7 @@ Class4[int]()  # OK
 Class4[str]()  # E
 
 
+@final
 class Class5(Generic[T]):
     @overload
     def __init__(self: "Class5[list[int]]", value: int) -> None: ...
@@ -84,6 +86,7 @@ V1 = TypeVar("V1")
 V2 = TypeVar("V2")
 
 
+@final
 class Class6(Generic[T1, T2]):
     def __init__(self: "Class6[V1, V2]", value1: V1, value2: V2) -> None: ...
 
@@ -92,6 +95,7 @@ assert_type(Class6(0, ""), Class6[int, str])
 assert_type(Class6[int, str](0, ""), Class6[int, str])
 
 
+@final
 class Class7(Generic[T1, T2]):
     def __init__(self: "Class7[V2, V1]", value1: V1, value2: V2) -> None: ...
 
@@ -122,6 +126,7 @@ class Class10:
     pass
 
 
+@final
 class Class11(Class9, Class10):
     pass
 

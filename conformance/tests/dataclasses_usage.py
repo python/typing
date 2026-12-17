@@ -6,7 +6,7 @@ Tests basic handling of the dataclass factory.
 # Also, see https://peps.python.org/pep-0557/
 
 from dataclasses import InitVar, dataclass, field
-from typing import Any, Callable, ClassVar, Generic, Protocol, TypeVar, assert_type
+from typing import Any, Callable, ClassVar, Generic, Protocol, TypeVar, assert_type, final
 import sys
 
 T = TypeVar("T")
@@ -211,9 +211,10 @@ class DC16(Generic[T]):
     value: T
 
 
-assert_type(DC16(1), DC16[int])
+assert_type(DC16(1).value, int)
 
 
+@final
 class DC17(DC16[str]):
     pass
 

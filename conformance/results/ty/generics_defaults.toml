@@ -4,8 +4,8 @@ errors_diff = """
 output = """
 generics_defaults.py:24:40: error[invalid-generic-class] Type parameter `T` without a default cannot follow earlier parameter `DefaultStrT` with a default
 generics_defaults.py:66:8: error[invalid-type-arguments] No type argument provided for required type variable `T2` of class `AllTheDefaults`
-generics_defaults.py:152:51: error[invalid-type-variable-default] TypeVar default is not assignable to the TypeVar's upper bound
-generics_defaults.py:159:52: error[invalid-type-variable-default] TypeVar default is inconsistent with the TypeVar's constraints: `int` is not one of the constraints of `Invalid2`
-generics_defaults.py:177:1: error[type-assertion-failure] Type `int` does not match asserted type `Any`
-generics_defaults.py:188:25: error[invalid-type-variable-default] Type parameter `T5` with a default follows TypeVarTuple `Ts`
+generics_defaults.py:154:51: error[invalid-type-variable-default] TypeVar default is not assignable to the TypeVar's upper bound
+generics_defaults.py:161:52: error[invalid-type-variable-default] TypeVar default is inconsistent with the TypeVar's constraints: `int` is not one of the constraints of `Invalid2`
+generics_defaults.py:179:1: error[type-assertion-failure] Type `int` does not match asserted type `Any`
+generics_defaults.py:190:25: error[invalid-type-variable-default] Type parameter `T5` with a default follows TypeVarTuple `Ts`
 """

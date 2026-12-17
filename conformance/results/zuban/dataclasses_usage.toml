@@ -13,5 +13,5 @@ dataclasses_usage.py:89: error: Argument "default_factory" to "field" has incomp
 dataclasses_usage.py:128: error: Too many arguments for "DC7"  [call-arg]
 dataclasses_usage.py:131: error: Missing positional argument "y" in call to "DC8"  [call-arg]
 dataclasses_usage.py:180: error: Too many arguments for "DC13"  [call-arg]
-dataclasses_usage.py:246: error: Too many arguments for "DC19"  [call-arg]
+dataclasses_usage.py:247: error: Too many arguments for "DC19"  [call-arg]
 """

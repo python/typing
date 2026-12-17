@@ -4,7 +4,7 @@ Tests for basic usage of default values for TypeVar-like's.
 
 # Specification: https://typing.readthedocs.io/en/latest/spec/generics.html#defaults-for-type-parameters.
 
-from typing import Any, Callable, Generic, Self, Unpack, assert_type
+from typing import Any, Callable, Generic, Self, Unpack, assert_type, final
 from typing_extensions import TypeVar, ParamSpec, TypeVarTuple
 
 
@@ -114,6 +114,7 @@ def test_all_the_defaults(
 DefaultP = ParamSpec("DefaultP", default=[str, int])
 
 
+@final
 class Class_ParamSpec(Generic[DefaultP]):
     x: Callable[DefaultP, None]
 
@@ -131,6 +132,7 @@ def test_param_spec_defaults(a: Class_ParamSpec):
 DefaultTs = TypeVarTuple("DefaultTs", default=Unpack[tuple[str, int]])
 
 
+@final
 class Class_TypeVarTuple(Generic[*DefaultTs]):
     x: tuple[*DefaultTs]
 
