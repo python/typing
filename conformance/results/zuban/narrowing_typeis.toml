@@ -1,10 +1,10 @@
 conformant = "Partial"
 notes = """
-Rejects `TypeIs[Writable]` for a `Readable` parameter even though the types overlap.
+Rejects `TypeIs[Writable]` for a `Stream` parameter even though the types overlap.
 """
 conformance_automated = "Fail"
 errors_diff = """
-Line 211: Unexpected errors ['narrowing_typeis.py:211: error: Narrowed type "Writable" is not a subtype of input type "Readable"  [narrowed-type-not-subtype]']
+Line 211: Unexpected errors ['narrowing_typeis.py:211: error: Narrowed type "Writable" is not a subtype of input type "Stream"  [narrowed-type-not-subtype]']
 """
 output = """
 narrowing_typeis.py:110: error: "TypeIs" functions must have a positional argument  [misc]
@@ -14,9 +14,9 @@ narrowing_typeis.py:157: error: Argument 1 to "takes_callable_str_proto" has inc
 narrowing_typeis.py:174: error: Argument 1 to "takes_typeguard" has incompatible type "Callable[[object], TypeIs[int]]"; expected "Callable[[object], TypeGuard[int]]"  [arg-type]
 narrowing_typeis.py:175: error: Argument 1 to "takes_typeis" has incompatible type "Callable[[object], TypeGuard[int]]"; expected "Callable[[object], TypeIs[int]]"  [arg-type]
 narrowing_typeis.py:196: error: Argument 1 to "takes_int_typeis" has incompatible type "Callable[[object], TypeIs[bool]]"; expected "Callable[[object], TypeIs[int]]"  [arg-type]
-narrowing_typeis.py:211: error: Narrowed type "Writable" is not a subtype of input type "Readable"  [narrowed-type-not-subtype]
+narrowing_typeis.py:211: error: Narrowed type "Writable" is not a subtype of input type "Stream"  [narrowed-type-not-subtype]
 narrowing_typeis.py:219: error: Argument 1 to "write" of "Writable" has incompatible type "int"; expected "bytes"  [arg-type]
-narrowing_typeis.py:222: error: "Readable" has no attribute "write"  [attr-defined]
+narrowing_typeis.py:222: error: "Stream" has no attribute "write"  [attr-defined]
 narrowing_typeis.py:229: error: Narrowed type "str" is not a subtype of input type "int"  [narrowed-type-not-subtype]
 narrowing_typeis.py:233: error: Narrowed type "list[int]" is not a subtype of input type "list[object]"  [narrowed-type-not-subtype]
 """

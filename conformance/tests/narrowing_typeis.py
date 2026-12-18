@@ -198,7 +198,7 @@ takes_int_typeis(bool_typeis)  # E
 # > The input and return types can overlap without either being :term:`assignable`
 # > to the other::
 
-class Readable:
+class Stream:
     def read(self) -> bytes: raise NotImplementedError
 
 
@@ -206,20 +206,20 @@ class Writable:
     def write(self, data: bytes) -> None: raise NotImplementedError
 
 
-# `Readable` is not assignable to `Writable` or vice versa, but the class of
+# `Stream` is not assignable to `Writable` or vice versa, but the class of
 # `stream` could inherit from both.
-def is_writable(stream: Readable) -> TypeIs[Writable]:  # OK
+def is_writable(stream: Stream) -> TypeIs[Writable]:  # OK
     return isinstance(stream, Writable)
 
 
-def check_stream_narrowing(stream: Readable) -> None:
+def use(stream: Stream) -> None:
     if is_writable(stream):
         stream.read()  # OK
-        stream.write(b"test")  # OK
+        stream.write(b"data")  # OK
         stream.write(42)  # E
     else:
         stream.read()  # OK
-        stream.write(b"test")  # E
+        stream.write(b"data")  # E
 
 
 # > If the input type ``I`` and the return type ``R`` are disjoint (that is, their
