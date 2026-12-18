@@ -222,9 +222,9 @@ def check_stream_narrowing(stream: Readable) -> None:
         stream.write(b"test")  # E
 
 
-# > A type narrowing function whose ``TypeIs`` return type is disjoint from the
-# > input type can be sound, but is unlikely to be useful, so type checkers may
-# > issue a diagnostic::
+# > If the input type ``I`` and the return type ``R`` are disjoint (that is, their
+# > intersection simplifies to ``Never``), the type narrowing function can be sound
+# > but is unlikely to be useful. Type-checkers may issue a diagnostic in this case::
 
 def suspicious_typeis(x: int) -> TypeIs[str]:  # E?
     return isinstance(x, str)

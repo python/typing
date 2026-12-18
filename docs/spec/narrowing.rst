@@ -207,13 +207,13 @@ to the other::
             stream.read()  # OK
             stream.write(b"test")  # OK
 
-A type narrowing function whose ``TypeIs`` return type is disjoint from the
-input type can be sound, but is unlikely to be useful, so type checkers may
-issue a diagnostic::
+If the input type ``I`` and the return type ``R`` are disjoint (that is, their
+intersection simplifies to ``Never``), the type narrowing function can be sound
+but is unlikely to be useful. Type-checkers may issue a diagnostic in this case::
 
     from typing import TypeIs
 
-    def is_str(x: int) -> TypeIs[str]:  # Optional diagnostic: disjoint types
+    def is_str(x: int) -> TypeIs[str]:  # Optional diagnostic
         return isinstance(x, str)
 
 ``TypeIs`` is also valid as the return type of a callable, for example
