@@ -1,5 +1,10 @@
-conformance_automated = "Pass"
+conformant = "Partial"
+notes = """
+Rejects `TypeIs[Writable]` for a `Stream` parameter even though the types overlap.
+"""
+conformance_automated = "Fail"
 errors_diff = """
+Line 211: Unexpected errors ['./narrowing_typeis.py:211:35: TypeIs narrowed type narrowing_typeis.Writable is incompatible with parameter stream [typeis_must_be_subtype]']
 """
 output = """
 ./narrowing_typeis.py:110:4: TypeIs must be used on a function taking at least one positional parameter [invalid_typeguard]
@@ -9,6 +14,9 @@ output = """
 ./narrowing_typeis.py:174:16: Incompatible argument type for f: expected (object, /) -> Annotated[bool, TypeGuardExtension(guarded_type=TypedValue(typ=<class 'int'>, literal_only=False))] but got function 'narrowing_typeis.is_int_typeis' [incompatible_argument]
 ./narrowing_typeis.py:175:13: Incompatible argument type for f: expected (object, /) -> Annotated[bool, TypeIsExtension(guarded_type=TypedValue(typ=<class 'int'>, literal_only=False))] but got function 'narrowing_typeis.is_int_typeguard' [incompatible_argument]
 ./narrowing_typeis.py:196:17: Incompatible argument type for f: expected (object, /) -> Annotated[bool, TypeIsExtension(guarded_type=TypedValue(typ=<class 'int'>, literal_only=False))] but got function 'narrowing_typeis.bool_typeis' [incompatible_argument]
-./narrowing_typeis.py:200:26: TypeIs narrowed type str is incompatible with parameter x [typeis_must_be_subtype]
-./narrowing_typeis.py:204:44: TypeIs narrowed type list[int] is incompatible with parameter x [typeis_must_be_subtype]
+./narrowing_typeis.py:211:35: TypeIs narrowed type narrowing_typeis.Writable is incompatible with parameter stream [typeis_must_be_subtype]
+./narrowing_typeis.py:219:21: Incompatible argument type for data: expected bytes but got Literal[42] [incompatible_argument]
+./narrowing_typeis.py:222:8: Attribute write of type <class 'narrowing_typeis.Stream'> probably does not exist [attribute_is_never_set]
+./narrowing_typeis.py:229:33: TypeIs narrowed type str is incompatible with parameter x [typeis_must_be_subtype]
+./narrowing_typeis.py:233:51: TypeIs narrowed type list[int] is incompatible with parameter x [typeis_must_be_subtype]
 """

@@ -195,11 +195,40 @@ def bool_typeis(val: object) -> TypeIs[bool]:
 takes_int_typeis(int_typeis)  # OK
 takes_int_typeis(bool_typeis)  # E
 
-# > It is an error to narrow to a type that is not consistent with the input type
+# > The input and return types can overlap without either being :term:`assignable`
+# > to the other::
 
-def bad_typeis(x: int) -> TypeIs[str]:  # E
+class Stream:
+    def read(self) -> bytes: raise NotImplementedError
+
+
+class Writable:
+    def write(self, data: bytes) -> None: raise NotImplementedError
+
+
+# `Stream` is not assignable to `Writable` or vice versa, but the class of
+# `stream` could inherit from both.
+def is_writable(stream: Stream) -> TypeIs[Writable]:  # OK
+    return isinstance(stream, Writable)
+
+
+def use(stream: Stream) -> None:
+    if is_writable(stream):
+        stream.read()  # OK
+        stream.write(b"data")  # OK
+        stream.write(42)  # E
+    else:
+        stream.read()  # OK
+        stream.write(b"data")  # E
+
+
+# > If the input type ``I`` and the return type ``R`` are disjoint (that is, their
+# > intersection simplifies to ``Never``), the type narrowing function can be sound
+# > but is unlikely to be useful. Type-checkers may issue a diagnostic in this case::
+
+def suspicious_typeis(x: int) -> TypeIs[str]:  # E?
     return isinstance(x, str)
 
 
-def bad_typeis_variance(x: list[object]) -> TypeIs[list[int]]:  # E
+def suspicious_typeis_variance(x: list[object]) -> TypeIs[list[int]]:  # E?
     return all(isinstance(x, int) for x in x)

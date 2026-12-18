@@ -149,17 +149,16 @@ of a variable.
 ``TypeIs`` usually has the more intuitive behavior, but it
 introduces more restrictions. ``TypeGuard`` is the right tool to use if:
 
-* You want to narrow to a type that is not :term:`assignable` to the input type, for example
-  from ``list[object]`` to ``list[int]``.  ``TypeIs`` only allows narrowing between
-  compatible types.
+* You want to narrow to a type that is disjoint from the input type.
+  For example, you might want to narrow from ``list[object]`` to ``list[int]``.
+  These types are disjoint because ``list`` is invariant in its element type,
+  so you need to use ``TypeGuard`` if you want to accept this unsoundness.
 * Your function does not return ``True`` for all input values that are members of
   the narrowed type. For example, you could have a ``TypeGuard[int]`` that returns ``True``
   only for positive integers.
 
 ``TypeIs`` and ``TypeGuard`` differ in the following ways:
 
-* ``TypeIs`` requires the narrowed type to be :term:`assignable` to the input type, while
-  ``TypeGuard`` does not.
 * When a ``TypeGuard`` function returns ``True``, type checkers narrow the type of the
   variable to exactly the ``TypeGuard`` type. When a ``TypeIs`` function returns ``True``,
   type checkers can infer a more precise type combining the previously known type of the
