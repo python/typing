@@ -404,7 +404,7 @@ towards requiring the optional type to be made explicit.
 Support for singleton types in unions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A singleton instance is frequently used to mark some special condition,
+A sentinel object is frequently used to mark some special condition,
 in particular in situations where ``None`` is also a valid value
 for a variable. Example::
 
@@ -417,6 +417,10 @@ for a variable. Example::
           return 1
       else:
           return x * 2
+
+The identity check works because ``_empty`` refers to a particular object.
+However, ``object()`` creates a new instance on each call, and the type
+``object`` does not distinguish the sentinel from other objects.
 
 To allow precise typing in such situations, the user should use
 a union type in conjunction with the ``enum.Enum`` class provided
