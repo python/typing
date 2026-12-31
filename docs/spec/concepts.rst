@@ -422,9 +422,14 @@ The identity check works because ``_empty`` refers to a particular object.
 However, ``object()`` creates a new instance on each call, and the type
 ``object`` does not distinguish the sentinel from other objects.
 
-To allow precise typing in such situations, the user should use
-a union type in conjunction with the ``enum.Enum`` class provided
-by the standard library, so that type errors can be caught statically::
+:pep:`661` introduces the ``sentinel()`` built-in in Python 3.15.
+It is also available in ``typing_extensions``. As described in
+:ref:`sentinels`, these sentinel objects can be used directly in type
+annotations, and identity checks can narrow a union involving them.
+
+Another approach is to use a union type in conjunction with the
+``enum.Enum`` class provided by the standard library, so that type
+errors can be caught statically::
 
   from enum import Enum
 
