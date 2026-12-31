@@ -404,7 +404,7 @@ towards requiring the optional type to be made explicit.
 Support for singleton types in unions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A singleton instance is frequently used to mark some special condition,
+A sentinel object is frequently used to mark some special condition,
 in particular in situations where ``None`` is also a valid value
 for a variable. Example::
 
@@ -418,9 +418,18 @@ for a variable. Example::
       else:
           return x * 2
 
-To allow precise typing in such situations, the user should use
-a union type in conjunction with the ``enum.Enum`` class provided
-by the standard library, so that type errors can be caught statically::
+The identity check works because ``_empty`` refers to a particular object.
+However, ``object()`` creates a new instance on each call, and the type
+``object`` does not distinguish the sentinel from other objects.
+
+:pep:`661` introduces the ``sentinel()`` built-in in Python 3.15.
+It is also available in ``typing_extensions``. As described in
+:ref:`sentinels`, these sentinel objects can be used directly in type
+annotations, and identity checks can narrow a union involving them.
+
+Another approach is to use a union type in conjunction with the
+``enum.Enum`` class provided by the standard library, so that type
+errors can be caught statically::
 
   from enum import Enum
 
