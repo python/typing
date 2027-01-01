@@ -709,8 +709,15 @@ where ``parameter_specification_variable`` is introduced either inline (using
 ``**`` in a type parameter list) or via ``typing.ParamSpec`` as shown above,
 and ``concatenate`` is ``typing.Concatenate``.
 
+A ``Concatenate`` expression represents a parameter list, not a type.
+It may be used as the first argument to ``Callable`` or as an argument
+corresponding to a ``ParamSpec`` in a generic class or type alias.
+It cannot be used as an ordinary type argument (for example, as an
+item type in a ``tuple``) or directly nested inside another
+``Concatenate``.
+
 As before, ``parameters_expression``\ s by themselves are not acceptable in
-places where a type is expected
+places where a type is expected.
 
 .. code-block::
 
