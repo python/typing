@@ -726,6 +726,30 @@ places where a type is expected.
    def foo[**P](x: list[P]) -> None: ...                  # Rejected
    def foo[**P](x: Callable[[int, str], P]) -> None: ...  # Rejected
 
+For example, neither of the following is a valid type expression:
+
+.. code-block::
+
+   type BadTuple[**P] = tuple[Concatenate[int, P]]  # Type checker error
+   type BadNested[**P] = Callable[
+       Concatenate[int, Concatenate[str, P]], None  # Type checker error
+   ]
+
+In contrast, concatenations can accumulate through specialization of a generic
+alias that has a ``ParamSpec`` parameter:
+
+.. code-block::
+
+   from collections.abc import Callable
+   from typing import Concatenate
+
+   type Callback[**P] = Callable[Concatenate[int, P], None]
+   type PrefixedCallback[**P] = Callback[Concatenate[str, P]]
+
+   # Equivalent to Callable[[int, str, bool], None].
+   def use_callback(callback: PrefixedCallback[bool]) -> None:
+       callback(1, 'label', True)  # Accepted
+
 
 User-Defined Generic Classes
 """"""""""""""""""""""""""""
